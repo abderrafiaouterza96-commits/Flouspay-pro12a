@@ -1,0 +1,1761 @@
+{
+  "version": "12.0.0",
+  "languages": {
+    "ar": { "label": "العربية", "dir": "rtl", "locale": "en-US", "speech": "ar-SA" },
+    "ma": { "label": "الدارجة", "dir": "rtl", "locale": "en-US", "speech": "ar-MA" },
+    "fr": { "label": "Français", "dir": "ltr", "locale": "fr-FR", "speech": "fr-FR" },
+    "en": { "label": "English", "dir": "ltr", "locale": "en-US", "speech": "en-US" },
+    "es": { "label": "Español", "dir": "ltr", "locale": "es-ES", "speech": "es-ES" },
+    "zh": { "label": "中文", "dir": "ltr", "locale": "zh-CN", "speech": "zh-CN" }
+  },
+  "category_groups": {
+    "necessities": {
+      "ar": "الضروريات",
+      "ma": "الضروريات",
+      "fr": "Besoins",
+      "en": "Needs",
+      "es": "Necesidades",
+      "zh": "必需品"
+    },
+    "debts_savings": {
+      "ar": "الديون والادخار",
+      "ma": "الكريدي والتوفير",
+      "fr": "Dettes & Épargne",
+      "en": "Debts & Savings",
+      "es": "Deudas y Ahorro",
+      "zh": "债务与储蓄"
+    },
+    "personal": {
+      "ar": "شخصية وترفيه",
+      "ma": "الشخصية والنشاط",
+      "fr": "Personnel",
+      "en": "Personal",
+      "es": "Personal",
+      "zh": "个人消费"
+    }
+  },
+  "categories": {
+    "التقدية": {
+      "ar": "التقدية",
+      "ma": "التقدية",
+      "fr": "Courses",
+      "en": "Groceries",
+      "es": "Compras",
+      "zh": "日用买菜"
+    },
+    "الكراء": {
+      "ar": "الكراء",
+      "ma": "الكرا",
+      "fr": "Loyer",
+      "en": "Rent",
+      "es": "Alquiler",
+      "zh": "房租"
+    },
+    "الكراء/السلف": {
+      "ar": "الكراء/السلف",
+      "ma": "الكرا/السلف",
+      "fr": "Loyer/Prêt",
+      "en": "Rent/Loan",
+      "es": "Alquiler/Préstamo",
+      "zh": "房租/借款"
+    },
+    "فواتير وتعبئة": {
+      "ar": "فواتير وتعبئة",
+      "ma": "الضو والروشارج",
+      "fr": "Factures & Mobile",
+      "en": "Bills & Top-up",
+      "es": "Facturas y Móvil",
+      "zh": "账单与充值"
+    },
+    "طرونسبور/مازوط": {
+      "ar": "نقل ووقود",
+      "ma": "طرونسبور/مازوط",
+      "fr": "Transport & Carburant",
+      "en": "Transport & Fuel",
+      "es": "Transporte y Combustible",
+      "zh": "交通加油"
+    },
+    "صحة": {
+      "ar": "صحة",
+      "ma": "الصحة",
+      "fr": "Santé",
+      "en": "Health",
+      "es": "Salud",
+      "zh": "医疗健康"
+    },
+    "السلف": {
+      "ar": "السلف",
+      "ma": "سلف",
+      "fr": "Prêt",
+      "en": "Loan",
+      "es": "Préstamo",
+      "zh": "借款"
+    },
+    "تسديد ديون": {
+      "ar": "تسديد ديون",
+      "ma": "خلاص الكريدي",
+      "fr": "Remboursement",
+      "en": "Debt Payment",
+      "es": "Pago de deuda",
+      "zh": "偿还债务"
+    },
+    "ادخار": {
+      "ar": "ادخار",
+      "ma": "الحصالة",
+      "fr": "Épargne",
+      "en": "Savings",
+      "es": "Ahorro",
+      "zh": "储蓄"
+    },
+    "مناسبات": {
+      "ar": "مناسبات",
+      "ma": "المناسبات",
+      "fr": "Occasions",
+      "en": "Occasions",
+      "es": "Eventos",
+      "zh": "礼金聚会"
+    },
+    "مقهى وترفيه": {
+      "ar": "مقهى وترفيه",
+      "ma": "القهوة والنشاط",
+      "fr": "Café & Loisirs",
+      "en": "Coffee & Leisure",
+      "es": "Café y Ocio",
+      "zh": "咖啡娱乐"
+    }
+  },
+  "weekdays_short": {
+    "ar": ["أحد", "إثنين", "ثلاثاء", "أربعاء", "خميس", "جمعة", "سبت"],
+    "ma": ["أحد", "إثنين", "ثلاثاء", "أربعاء", "خميس", "جمعة", "سبت"],
+    "fr": ["Dim", "Lun", "Mar", "Mer", "Jeu", "Ven", "Sam"],
+    "en": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+    "es": ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"],
+    "zh": ["周日", "周一", "周二", "周三", "周四", "周五", "周六"]
+  },
+  "strings": {
+    "app_name": {
+      "ar": "FlousPay",
+      "ma": "FlousPay",
+      "fr": "FlousPay",
+      "en": "FlousPay",
+      "es": "FlousPay",
+      "zh": "FlousPay"
+    },
+    "tab_budget": {
+      "ar": "الميزانية",
+      "ma": "الميزانية",
+      "fr": "Budget",
+      "en": "Budget",
+      "es": "Presupuesto",
+      "zh": "预算"
+    },
+    "tab_debts": {
+      "ar": "الديون",
+      "ma": "الكريدي",
+      "fr": "Dettes",
+      "en": "Debts",
+      "es": "Deudas",
+      "zh": "债务"
+    },
+    "tab_fixed": {
+      "ar": "الالتزامات",
+      "ma": "المصاريف التابتة",
+      "fr": "Fixes",
+      "en": "Fixed",
+      "es": "Fijos",
+      "zh": "固定支出"
+    },
+    "tab_goals": {
+      "ar": "الأهداف",
+      "ma": "الحصالة",
+      "fr": "Objectifs",
+      "en": "Goals",
+      "es": "Metas",
+      "zh": "储蓄目标"
+    },
+    "tab_calendar": {
+      "ar": "التقويم",
+      "ma": "الروزنامة",
+      "fr": "Calendrier",
+      "en": "Calendar",
+      "es": "Calendario",
+      "zh": "日历"
+    },
+    "tab_settings": {
+      "ar": "الإعدادات",
+      "ma": "البارامتر",
+      "fr": "Paramètres",
+      "en": "Settings",
+      "es": "Ajustes",
+      "zh": "设置"
+    },
+    "income": {
+      "ar": "الدخل الشهري",
+      "ma": "الخلصة الشهرية",
+      "fr": "Revenu mensuel",
+      "en": "Monthly Income",
+      "es": "Ingreso mensual",
+      "zh": "月收入"
+    },
+    "spent": {
+      "ar": "المصروف",
+      "ma": "المصروف",
+      "fr": "Dépensé",
+      "en": "Spent",
+      "es": "Gastado",
+      "zh": "已支出"
+    },
+    "remaining": {
+      "ar": "المتبقي",
+      "ma": "اللي بقى",
+      "fr": "Restant",
+      "en": "Remaining",
+      "es": "Restante",
+      "zh": "剩余"
+    },
+    "edit_income": {
+      "ar": "تعديل الدخل",
+      "ma": "بدّل الخلصة",
+      "fr": "Modifier le revenu",
+      "en": "Edit Income",
+      "es": "Editar ingreso",
+      "zh": "修改收入"
+    },
+    "record_income": {
+      "ar": "تسجيل دخل",
+      "ma": "سجّل خلصة",
+      "fr": "Ajouter un revenu",
+      "en": "Record Income",
+      "es": "Registrar ingreso",
+      "zh": "记录收入"
+    },
+    "income_source": {
+      "ar": "مصدر الدخل (راتب، عمل حر...)",
+      "ma": "مصدر الفلوس (خلصة، خدمة...)",
+      "fr": "Source (Salaire, freelance...)",
+      "en": "Income source (Salary, freelance...)",
+      "es": "Fuente (Salario, freelance...)",
+      "zh": "收入来源（工资、兼职等）"
+    },
+    "carry_forward_salary": {
+      "ar": "ترحيل الراتب الثابت تلقائياً كل شهر",
+      "ma": "رحّل الخلصة أوتوماتيكياً كل شهر",
+      "fr": "Reconduire le salaire fixe chaque mois",
+      "en": "Auto carry-forward fixed salary monthly",
+      "es": "Repetir salario fijo cada mes",
+      "zh": "每月自动结转固定工资"
+    },
+    "enter_income_hint": {
+      "ar": "أدخل دخلك الشهري لتفعيل الموزع الذكي والتوقعات",
+      "ma": "دخل الخلصة ديالك باش يخدم الحساب",
+      "fr": "Entrez votre revenu mensuel pour activer le répartiteur",
+      "en": "Enter monthly income to activate smart split & forecasts",
+      "es": "Ingresa tu ingreso mensual para activar el presupuesto",
+      "zh": "输入月收入以启用智能预算分配"
+    },
+    "accounts": {
+      "ar": "الحسابات والمحافظ",
+      "ma": "الحسابات والبزاطم",
+      "fr": "Comptes & Portefeuilles",
+      "en": "Accounts & Wallets",
+      "es": "Cuentas y Billeteras",
+      "zh": "账户与钱包"
+    },
+    "account": {
+      "ar": "الحساب",
+      "ma": "الحساب",
+      "fr": "Compte",
+      "en": "Account",
+      "es": "Cuenta",
+      "zh": "账户"
+    },
+    "add_account": {
+      "ar": "إضافة حساب",
+      "ma": "زيد حساب",
+      "fr": "Ajouter un compte",
+      "en": "Add Account",
+      "es": "Añadir cuenta",
+      "zh": "添加账户"
+    },
+    "edit_account": {
+      "ar": "تعديل الحساب",
+      "ma": "بدّل الحساب",
+      "fr": "Modifier le compte",
+      "en": "Edit Account",
+      "es": "Editar cuenta",
+      "zh": "编辑账户"
+    },
+    "account_name": {
+      "ar": "اسم الحساب",
+      "ma": "سمية الحساب",
+      "fr": "Nom du compte",
+      "en": "Account Name",
+      "es": "Nombre de cuenta",
+      "zh": "账户名称"
+    },
+    "account_type": {
+      "ar": "نوع الحساب",
+      "ma": "نوع الحساب",
+      "fr": "Type de compte",
+      "en": "Account Type",
+      "es": "Tipo de cuenta",
+      "zh": "账户类型"
+    },
+    "account_bank": {
+      "ar": "حساب بنكي",
+      "ma": "بنكة",
+      "fr": "Banque",
+      "en": "Bank",
+      "es": "Banco",
+      "zh": "银行账户"
+    },
+    "account_cash": {
+      "ar": "نقدي (كاش)",
+      "ma": "كاش",
+      "fr": "Espèces",
+      "en": "Cash",
+      "es": "Efectivo",
+      "zh": "现金"
+    },
+    "account_credit_card": {
+      "ar": "بطاقة ائتمان",
+      "ma": "كارطة كريدي",
+      "fr": "Carte de crédit",
+      "en": "Credit Card",
+      "es": "Tarjeta de crédito",
+      "zh": "信用卡"
+    },
+    "account_savings": {
+      "ar": "حساب ادخار",
+      "ma": "حساب التوفير",
+      "fr": "Épargne",
+      "en": "Savings",
+      "es": "Ahorros",
+      "zh": "储蓄账户"
+    },
+    "opening_balance": {
+      "ar": "الرصيد الافتتاحي",
+      "ma": "الرصيد باش بديتي",
+      "fr": "Solde initial",
+      "en": "Opening Balance",
+      "es": "Saldo inicial",
+      "zh": "期初余额"
+    },
+    "current_balance": {
+      "ar": "الرصيد الحالي",
+      "ma": "الرصيد دابا",
+      "fr": "Solde actuel",
+      "en": "Current Balance",
+      "es": "Saldo actual",
+      "zh": "当前余额"
+    },
+    "linked_account": {
+      "ar": "الحساب المرتبط",
+      "ma": "الحساب اللي مربوط بيه",
+      "fr": "Compte lié",
+      "en": "Linked Account",
+      "es": "Cuenta vinculada",
+      "zh": "关联账户"
+    },
+    "wallets": {
+      "ar": "المحافظ",
+      "ma": "البزطام والبنكة",
+      "fr": "Portefeuilles",
+      "en": "Wallets",
+      "es": "Billeteras",
+      "zh": "钱包"
+    },
+    "cash": {
+      "ar": "نقد",
+      "ma": "كاش",
+      "fr": "Espèces",
+      "en": "Cash",
+      "es": "Efectivo",
+      "zh": "现金"
+    },
+    "card": {
+      "ar": "بطاقة / بنك",
+      "ma": "كارطة / بنكة",
+      "fr": "Carte / Banque",
+      "en": "Card / Bank",
+      "es": "Tarjeta / Banco",
+      "zh": "银行卡"
+    },
+    "withdraw_cash": {
+      "ar": "سحب نقدي",
+      "ma": "جبدت كاش",
+      "fr": "Retrait espèces",
+      "en": "Withdraw Cash",
+      "es": "Retiro efectivo",
+      "zh": "提取现金"
+    },
+    "transfer": {
+      "ar": "تحويل بين الحسابات",
+      "ma": "تحويل بين الحسابات",
+      "fr": "Virement interne",
+      "en": "Account Transfer",
+      "es": "Transferencia",
+      "zh": "账户转账"
+    },
+    "record_transfer": {
+      "ar": "تحويل داخلي",
+      "ma": "حوّل فلوس",
+      "fr": "Effectuer un virement",
+      "en": "New Transfer",
+      "es": "Nueva transferencia",
+      "zh": "新建转账"
+    },
+    "from_account": {
+      "ar": "من حساب",
+      "ma": "من حساب",
+      "fr": "Depuis le compte",
+      "en": "From Account",
+      "es": "Desde cuenta",
+      "zh": "转出账户"
+    },
+    "to_account": {
+      "ar": "إلى حساب",
+      "ma": "لحساب",
+      "fr": "Vers le compte",
+      "en": "To Account",
+      "es": "Hacia cuenta",
+      "zh": "转入账户"
+    },
+    "target_amount": {
+      "ar": "المبلغ المستلم (بالعملة الهدف)",
+      "ma": "المبلغ اللي وصل",
+      "fr": "Montant reçu",
+      "en": "Received Amount",
+      "es": "Monto recibido",
+      "zh": "到账金额"
+    },
+    "same_account_err": {
+      "ar": "اختر حسابين مختلفين للتحويل",
+      "ma": "اختار جوج حسابات مختلفين",
+      "fr": "Choisissez deux comptes différents",
+      "en": "Select two different accounts",
+      "es": "Elige dos cuentas distintas",
+      "zh": "请选择两个不同的账户"
+    },
+    "transfer_excluded_note": {
+      "ar": "التحويلات الداخلية لا تُحتسب ضمن الدخل أو المصاريف",
+      "ma": "التحويل الداخلي ما كيتحسبش مصروف",
+      "fr": "Les virements internes sont exclus des totaux",
+      "en": "Internal transfers are excluded from income/expense totals",
+      "es": "Las transferencias no se cuentan como gasto",
+      "zh": "内部转账不计入收支总额"
+    },
+    "tx_type_expense": {
+      "ar": "مصروف",
+      "ma": "مصروف",
+      "fr": "Dépense",
+      "en": "Expense",
+      "es": "Gasto",
+      "zh": "支出"
+    },
+    "tx_type_income": {
+      "ar": "دخل",
+      "ma": "مدخول",
+      "fr": "Revenu",
+      "en": "Income",
+      "es": "Ingreso",
+      "zh": "收入"
+    },
+    "tx_type_transfer": {
+      "ar": "تحويل",
+      "ma": "تحويل",
+      "fr": "Virement",
+      "en": "Transfer",
+      "es": "Transferencia",
+      "zh": "转账"
+    },
+    "budget_mode": {
+      "ar": "نظام الميزانية",
+      "ma": "طريقة الميزانية",
+      "fr": "Mode de budget",
+      "en": "Budget Mode",
+      "es": "Modo de presupuesto",
+      "zh": "预算模式"
+    },
+    "mode_split": {
+      "ar": "الموزع الذكي (60/20/20)",
+      "ma": "التقسيم الذكي (60/20/20)",
+      "fr": "Répartiteur 60/20/20",
+      "en": "Smart Split (60/20/20)",
+      "es": "Reparto 60/20/20",
+      "zh": "智能分配 (60/20/20)"
+    },
+    "mode_envelopes": {
+      "ar": "الأظرفة الصفرية (Envelopes)",
+      "ma": "الأظرفة (كل درهم فبلاصتو)",
+      "fr": "Enveloppes (Zéro-Based)",
+      "en": "Zero-Based Envelopes",
+      "es": "Sobres (Base Cero)",
+      "zh": "零基信封预算"
+    },
+    "envelopes": {
+      "ar": "الأظرفة المالية",
+      "ma": "الأظرفة",
+      "fr": "Enveloppes",
+      "en": "Envelopes",
+      "es": "Sobres",
+      "zh": "预算信封"
+    },
+    "to_be_budgeted": {
+      "ar": "متاح للتوزيع",
+      "ma": "بقى للتوزيع",
+      "fr": "À budgéter",
+      "en": "To Be Budgeted",
+      "es": "Por asignar",
+      "zh": "待分配资金"
+    },
+    "overbudgeted": {
+      "ar": "تم تخصيص مبلغ يفوق الدخل بـ {c}",
+      "ma": "فرّقتي كتر من الدخل بـ {c}",
+      "fr": "Sur-alloué de {c}",
+      "en": "Over-budgeted by {c}",
+      "es": "Sobre-asignado por {c}",
+      "zh": "超额分配 {c}"
+    },
+    "allocated": {
+      "ar": "المخصص",
+      "ma": "المخصص",
+      "fr": "Alloué",
+      "en": "Allocated",
+      "es": "Asignado",
+      "zh": "已分配"
+    },
+    "rollover": {
+      "ar": "الترحيل السابق",
+      "ma": "الباقي من الشهر الفايت",
+      "fr": "Report précédent",
+      "en": "Rollover",
+      "es": "Saldo anterior",
+      "zh": "上月结转"
+    },
+    "available": {
+      "ar": "المتاح",
+      "ma": "المتاح",
+      "fr": "Disponible",
+      "en": "Available",
+      "es": "Disponible",
+      "zh": "可用余额"
+    },
+    "assign_envelope": {
+      "ar": "تخصيص للظرف",
+      "ma": "خصص للظرف",
+      "fr": "Allouer",
+      "en": "Allocate",
+      "es": "Asignar",
+      "zh": "分配预算"
+    },
+    "envelope_transfer": {
+      "ar": "نقل رصيد بين الأظرفة",
+      "ma": "حوّل بين الأظرفة",
+      "fr": "Transférer entre enveloppes",
+      "en": "Move Between Envelopes",
+      "es": "Mover entre sobres",
+      "zh": "信封间调拨"
+    },
+    "from_envelope": {
+      "ar": "من ظرف",
+      "ma": "من ظرف",
+      "fr": "De l'enveloppe",
+      "en": "From Envelope",
+      "es": "Del sobre",
+      "zh": "转出信封"
+    },
+    "to_envelope": {
+      "ar": "إلى ظرف",
+      "ma": "لظرف",
+      "fr": "Vers l'enveloppe",
+      "en": "To Envelope",
+      "es": "Al sobre",
+      "zh": "转入信封"
+    },
+    "smart_split": {
+      "ar": "الموزع الذكي",
+      "ma": "التقسيم الذكي",
+      "fr": "Répartiteur intelligent",
+      "en": "Smart Allocator",
+      "es": "Reparto inteligente",
+      "zh": "智能分配"
+    },
+    "grp_nec": {
+      "ar": "ضروريات",
+      "ma": "الضروريات",
+      "fr": "Besoins",
+      "en": "Needs",
+      "es": "Necesidades",
+      "zh": "必需品"
+    },
+    "grp_sav": {
+      "ar": "ديون وادخار",
+      "ma": "الكريدي والتوفير",
+      "fr": "Dettes & Épargne",
+      "en": "Debts & Savings",
+      "es": "Deudas y Ahorro",
+      "zh": "债务与储蓄"
+    },
+    "grp_per": {
+      "ar": "شخصية",
+      "ma": "الشخصية",
+      "fr": "Personnel",
+      "en": "Personal",
+      "es": "Personal",
+      "zh": "个人消费"
+    },
+    "over_by": {
+      "ar": "تجاوز بـ",
+      "ma": "فات بـ",
+      "fr": "Dépassé de",
+      "en": "Over by",
+      "es": "Excedido por",
+      "zh": "超出"
+    },
+    "budget_warn_90": {
+      "ar": "تحذير: تجاوزت 90% من ميزانية الشهر!",
+      "ma": "حضي راسك: فتّي 90% من الخلصة!",
+      "fr": "Attention : plus de 90% du budget consommé !",
+      "en": "Warning: Over 90% of monthly budget used!",
+      "es": "¡Aviso: más del 90% del presupuesto usado!",
+      "zh": "警告：已消耗超过 90% 的月度预算！"
+    },
+    "net_worth": {
+      "ar": "صافي الثروة",
+      "ma": "صافي الرصيد",
+      "fr": "Patrimoine net",
+      "en": "Net Worth",
+      "es": "Patrimonio neto",
+      "zh": "净资产"
+    },
+    "total_assets": {
+      "ar": "إجمالي الأصول والسلف",
+      "ma": "مجموع الفلوس والسلف",
+      "fr": "Actifs & Prêts",
+      "en": "Assets & Lent",
+      "es": "Activos y Préstamos",
+      "zh": "总资产与借出"
+    },
+    "total_liabilities": {
+      "ar": "إجمالي الالتزامات والديون",
+      "ma": "مجموع الكريدي",
+      "fr": "Passifs & Dettes",
+      "en": "Liabilities & Debts",
+      "es": "Pasivos y Deudas",
+      "zh": "总负债"
+    },
+    "cash_flow": {
+      "ar": "التدفق النقدي",
+      "ma": "حركة الفلوس",
+      "fr": "Flux de trésorerie",
+      "en": "Cash Flow",
+      "es": "Flujo de caja",
+      "zh": "现金流"
+    },
+    "inflow": {
+      "ar": "الوارد",
+      "ma": "الداخل",
+      "fr": "Entrées",
+      "en": "Inflow",
+      "es": "Entradas",
+      "zh": "流入"
+    },
+    "outflow": {
+      "ar": "الصادر",
+      "ma": "الخارج",
+      "fr": "Sorties",
+      "en": "Outflow",
+      "es": "Salidas",
+      "zh": "流出"
+    },
+    "net_cash_flow": {
+      "ar": "صافي التدفق",
+      "ma": "الصافي",
+      "fr": "Solde net",
+      "en": "Net Flow",
+      "es": "Flujo neto",
+      "zh": "净现金流"
+    },
+    "savings_rate": {
+      "ar": "معدل الادخار",
+      "ma": "نسبة التوفير",
+      "fr": "Taux d'épargne",
+      "en": "Savings Rate",
+      "es": "Tasa de ahorro",
+      "zh": "储蓄率"
+    },
+    "safe_daily": {
+      "ar": "الميزانية اليومية الآمنة",
+      "ma": "شحال تقد تصرف فالنهار",
+      "fr": "Budget quotidien sûr",
+      "en": "Safe Daily Budget",
+      "es": "Presupuesto diario seguro",
+      "zh": "每日安全预算"
+    },
+    "forecast_eom": {
+      "ar": "توقع نهاية الشهر",
+      "ma": "توقعات آخر الشهر",
+      "fr": "Prévision fin de mois",
+      "en": "End-of-Month Forecast",
+      "es": "Previsión fin de mes",
+      "zh": "月末预测"
+    },
+    "month_cmp": {
+      "ar": "مقارنة بالشهر السابق",
+      "ma": "مقارنة مع الشهر الفايت",
+      "fr": "Comparaison mensuelle",
+      "en": "Monthly Comparison",
+      "es": "Comparación mensual",
+      "zh": "月度对比"
+    },
+    "stats": {
+      "ar": "إحصاءات الشهر",
+      "ma": "إحصائيات الشهر",
+      "fr": "Statistiques",
+      "en": "Month Stats",
+      "es": "Estadísticas",
+      "zh": "本月统计"
+    },
+    "largest_exp": {
+      "ar": "أكبر مصروف",
+      "ma": "أكبر مصروف",
+      "fr": "Plus grande dépense",
+      "en": "Largest Expense",
+      "es": "Mayor gasto",
+      "zh": "最大支出"
+    },
+    "daily_avg": {
+      "ar": "المتوسط اليومي",
+      "ma": "معدل النهار",
+      "fr": "Moyenne / jour",
+      "en": "Daily Average",
+      "es": "Promedio diario",
+      "zh": "日均支出"
+    },
+    "top_day": {
+      "ar": "أكثر يوم صرفاً",
+      "ma": "النهار اللي فيه الصرف بزاف",
+      "fr": "Jour le plus coûteux",
+      "en": "Top Spend Day",
+      "es": "Día de más gasto",
+      "zh": "支出最高日"
+    },
+    "charts": {
+      "ar": "الرسوم البيانية",
+      "ma": "المبيانات",
+      "fr": "Graphiques",
+      "en": "Charts",
+      "es": "Gráficos",
+      "zh": "图表分析"
+    },
+    "chart_donut": {
+      "ar": "توزيع الفئات",
+      "ma": "توزيع المصاريف",
+      "fr": "Répartition",
+      "en": "Category Split",
+      "es": "Por categoría",
+      "zh": "分类占比"
+    },
+    "chart_sankey": {
+      "ar": "تدفق الدخل",
+      "ma": "فين مشات الخلصة",
+      "fr": "Flux du revenu",
+      "en": "Income Flow",
+      "es": "Flujo de ingreso",
+      "zh": "收入流向"
+    },
+    "chart_yearly": {
+      "ar": "تطور المصاريف والادخار",
+      "ma": "تطور الصرف والتوفير",
+      "fr": "Évolution 12 mois",
+      "en": "12-Month Trend",
+      "es": "Tendencia 12 meses",
+      "zh": "12个月趋势"
+    },
+    "chart_cashflow": {
+      "ar": "التدفق النقدي وصافي الثروة",
+      "ma": "الحركة والصافي",
+      "fr": "Flux & Patrimoine",
+      "en": "Cash Flow & Net Worth",
+      "es": "Flujo y Patrimonio",
+      "zh": "现金流与净资产"
+    },
+    "quick_entry": {
+      "ar": "إدخال سريع",
+      "ma": "دخّل دغيا",
+      "fr": "Saisie rapide",
+      "en": "Quick Entry",
+      "es": "Entrada rápida",
+      "zh": "快捷记账"
+    },
+    "expenses_list": {
+      "ar": "سجل المعاملات",
+      "ma": "المصاريف والعمليات",
+      "fr": "Transactions",
+      "en": "Transactions",
+      "es": "Transacciones",
+      "zh": "收支明细"
+    },
+    "search_hint": {
+      "ar": "بحث بالملاحظة أو الفئة...",
+      "ma": "قلب بالملاحظة ولا الفئة...",
+      "fr": "Rechercher...",
+      "en": "Search note or category...",
+      "es": "Buscar...",
+      "zh": "搜索备注或分类..."
+    },
+    "all": {
+      "ar": "الكل",
+      "ma": "الكل",
+      "fr": "Tout",
+      "en": "All",
+      "es": "Todo",
+      "zh": "全部"
+    },
+    "no_transactions": {
+      "ar": "لا توجد معاملات في هذا الشهر",
+      "ma": "ما كاين حتى مصروف فهاد الشهر",
+      "fr": "Aucune transaction ce mois-ci",
+      "en": "No transactions this month",
+      "es": "Sin transacciones este mes",
+      "zh": "本月暂无收支记录"
+    },
+    "add_expense": {
+      "ar": "إضافة مصروف",
+      "ma": "زيد مصروف",
+      "fr": "Ajouter dépense",
+      "en": "Add Expense",
+      "es": "Añadir gasto",
+      "zh": "添加支出"
+    },
+    "edit_expense": {
+      "ar": "تعديل المعاملة",
+      "ma": "بدّل العملية",
+      "fr": "Modifier",
+      "en": "Edit Transaction",
+      "es": "Editar transacción",
+      "zh": "编辑记录"
+    },
+    "amount": {
+      "ar": "المبلغ",
+      "ma": "المبلغ",
+      "fr": "Montant",
+      "en": "Amount",
+      "es": "Monto",
+      "zh": "金额"
+    },
+    "category": {
+      "ar": "الفئة",
+      "ma": "الفئة",
+      "fr": "Catégorie",
+      "en": "Category",
+      "es": "Categoría",
+      "zh": "分类"
+    },
+    "date": {
+      "ar": "التاريخ",
+      "ma": "التاريخ",
+      "fr": "Date",
+      "en": "Date",
+      "es": "Fecha",
+      "zh": "日期"
+    },
+    "note": {
+      "ar": "ملاحظة",
+      "ma": "ملاحظة",
+      "fr": "Note",
+      "en": "Note",
+      "es": "Nota",
+      "zh": "备注"
+    },
+    "split_50": {
+      "ar": "تقسيم 50/50 مع شخص",
+      "ma": "قسّم النص 50/50",
+      "fr": "Partager 50/50 avec",
+      "en": "Split 50/50 with",
+      "es": "Dividir 50/50 con",
+      "zh": "与他人平摊 50/50"
+    },
+    "person_name": {
+      "ar": "اسم الشخص",
+      "ma": "سميتو",
+      "fr": "Nom de la personne",
+      "en": "Person's name",
+      "es": "Nombre",
+      "zh": "对方姓名"
+    },
+    "attach_receipt": {
+      "ar": "إرفاق صورة الفاتورة",
+      "ma": "صوّر الفاكتورة",
+      "fr": "Joindre reçu",
+      "en": "Attach Receipt",
+      "es": "Adjuntar recibo",
+      "zh": "附加小票照片"
+    },
+    "receipt_view": {
+      "ar": "عرض الفاتورة",
+      "ma": "شوف الفاكتورة",
+      "fr": "Voir le reçu",
+      "en": "View Receipt",
+      "es": "Ver recibo",
+      "zh": "查看小票"
+    },
+    "receipt_remove": {
+      "ar": "إزالة الفاتورة",
+      "ma": "حيد الفاكتورة",
+      "fr": "Supprimer le reçu",
+      "en": "Remove Receipt",
+      "es": "Quitar recibo",
+      "zh": "移除小票"
+    },
+    "receipt_queued": {
+      "ar": "تم حفظ الفاتورة محلياً وسيتم رفعها عند الاتصال",
+      "ma": "تخزنات الفاكتورة وغادي تطلع ملي يرجع الويفي",
+      "fr": "Reçu enregistré hors ligne (upload différé)",
+      "en": "Receipt saved locally, upload queued",
+      "es": "Recibo guardado localmente, subida en cola",
+      "zh": "小票已本地保存，联网后将自动上传"
+    },
+    "new_category": {
+      "ar": "فئة جديدة",
+      "ma": "فئة جديدة",
+      "fr": "Nouvelle catégorie",
+      "en": "New Category",
+      "es": "Nueva categoría",
+      "zh": "新建分类"
+    },
+    "save": {
+      "ar": "حفظ",
+      "ma": "سجّل",
+      "fr": "Enregistrer",
+      "en": "Save",
+      "es": "Guardar",
+      "zh": "保存"
+    },
+    "cancel": {
+      "ar": "إلغاء",
+      "ma": "لغي",
+      "fr": "Annuler",
+      "en": "Cancel",
+      "es": "Cancelar",
+      "zh": "取消"
+    },
+    "delete": {
+      "ar": "حذف",
+      "ma": "مسح",
+      "fr": "Supprimer",
+      "en": "Delete",
+      "es": "Eliminar",
+      "zh": "删除"
+    },
+    "edit": {
+      "ar": "تعديل",
+      "ma": "بدّل",
+      "fr": "Modifier",
+      "en": "Edit",
+      "es": "Editar",
+      "zh": "编辑"
+    },
+    "undo": {
+      "ar": "تراجع",
+      "ma": "رجّع",
+      "fr": "Annuler",
+      "en": "Undo",
+      "es": "Deshacer",
+      "zh": "撤销"
+    },
+    "deleted_toast": {
+      "ar": "تم الحذف",
+      "ma": "تمسح",
+      "fr": "Supprimé",
+      "en": "Deleted",
+      "es": "Eliminado",
+      "zh": "已删除"
+    },
+    "saved_toast": {
+      "ar": "تم الحفظ",
+      "ma": "تسجّل",
+      "fr": "Enregistré",
+      "en": "Saved",
+      "es": "Guardado",
+      "zh": "已保存"
+    },
+    "close_month": {
+      "ar": "إغلاق الشهر",
+      "ma": "سد الشهر",
+      "fr": "Clôturer le mois",
+      "en": "Close Month",
+      "es": "Cerrar mes",
+      "zh": "月度结算"
+    },
+    "close_month_confirm": {
+      "ar": "هل تريد إغلاق الشهر وأرشفته؟ سيتم حفظ الملخص وتفريغ معاملات الشهر.",
+      "ma": "واش بغيتي تسد هاد الشهر وتخزنو فالأرشيف؟",
+      "fr": "Clôturer et archiver ce mois ?",
+      "en": "Close and archive this month?",
+      "es": "¿Cerrar y archivar este mes?",
+      "zh": "确认结算并归档本月账目吗？"
+    },
+    "archive": {
+      "ar": "أرشيف الأشهر",
+      "ma": "الأرشيف",
+      "fr": "Archives",
+      "en": "Archive",
+      "es": "Archivo",
+      "zh": "历史归档"
+    },
+    "export_pdf": {
+      "ar": "تقرير PDF",
+      "ma": "تقرير PDF",
+      "fr": "Rapport PDF",
+      "en": "PDF Report",
+      "es": "Informe PDF",
+      "zh": "PDF 报告"
+    },
+    "export_xlsx": {
+      "ar": "تصدير Excel",
+      "ma": "تصدير Excel",
+      "fr": "Exporter Excel",
+      "en": "Export Excel",
+      "es": "Exportar Excel",
+      "zh": "导出 Excel"
+    },
+    "owe_tab": {
+      "ar": "ديوني",
+      "ma": "كريدي عليا",
+      "fr": "Mes dettes",
+      "en": "I Owe",
+      "es": "Debo",
+      "zh": "我欠他人"
+    },
+    "lent_tab": {
+      "ar": "سلف أقرضتها",
+      "ma": "سلف عطيتها",
+      "fr": "Prêts accordés",
+      "en": "Money Lent",
+      "es": "Prestado",
+      "zh": "借给他人"
+    },
+    "add_debt": {
+      "ar": "إضافة دين",
+      "ma": "زيد كريدي",
+      "fr": "Ajouter dette",
+      "en": "Add Debt",
+      "es": "Añadir deuda",
+      "zh": "添加债务"
+    },
+    "add_lent": {
+      "ar": "إضافة سلف",
+      "ma": "زيد سلف",
+      "fr": "Ajouter prêt",
+      "en": "Add Lent",
+      "es": "Añadir préstamo",
+      "zh": "添加借出"
+    },
+    "creditor_name": {
+      "ar": "الدائن / الجهة",
+      "ma": "مول الكريدي",
+      "fr": "Créancier",
+      "en": "Creditor",
+      "es": "Acreedor",
+      "zh": "债权人"
+    },
+    "borrower_name": {
+      "ar": "المقترض",
+      "ma": "الشخص",
+      "fr": "Emprunteur",
+      "en": "Borrower",
+      "es": "Deudor",
+      "zh": "借款人"
+    },
+    "pay_debt": {
+      "ar": "تسجيل دفعة",
+      "ma": "خلّص دفعة",
+      "fr": "Enregistrer paiement",
+      "en": "Record Payment",
+      "es": "Registrar pago",
+      "zh": "记录还款"
+    },
+    "receive_payment": {
+      "ar": "استلام دفعة",
+      "ma": "شدّيت دفعة",
+      "fr": "Recevoir paiement",
+      "en": "Receive Payment",
+      "es": "Recibir pago",
+      "zh": "收到还款"
+    },
+    "snowball": {
+      "ar": "طريقة كرة الثلج",
+      "ma": "طريقة كرة الثلج",
+      "fr": "Méthode boule de neige",
+      "en": "Debt Snowball",
+      "es": "Bola de nieve",
+      "zh": "滚雪球还款法"
+    },
+    "debt_free_date": {
+      "ar": "تاريخ التحرر من الدين",
+      "ma": "تاريخ خلاص الكريدي",
+      "fr": "Libération des dettes",
+      "en": "Debt-Free Date",
+      "es": "Libre de deudas",
+      "zh": "无债日期"
+    },
+    "if_pay_monthly": {
+      "ar": "إذا دفعت شهرياً",
+      "ma": "إلا خلصتي فالشهر",
+      "fr": "Si je paie / mois",
+      "en": "If paying monthly",
+      "es": "Si pago al mes",
+      "zh": "如果每月还款"
+    },
+    "months_short": {
+      "ar": "شهر",
+      "ma": "شهر",
+      "fr": "mois",
+      "en": "mo",
+      "es": "meses",
+      "zh": "个月"
+    },
+    "due_date": {
+      "ar": "تاريخ الاستحقاق",
+      "ma": "تاريخ الخلاص",
+      "fr": "Échéance",
+      "en": "Due Date",
+      "es": "Vencimiento",
+      "zh": "到期日"
+    },
+    "due_alert_title": {
+      "ar": "تنبيه استحقاق دين",
+      "ma": "تذكير بالكريدي",
+      "fr": "Échéance proche",
+      "en": "Upcoming Debt Due",
+      "es": "Deuda próxima",
+      "zh": "债务到期提醒"
+    },
+    "add_fixed": {
+      "ar": "إضافة التزام متكرر",
+      "ma": "زيد التزام متكرر",
+      "fr": "Ajouter charge fixe",
+      "en": "Add Recurring Bill",
+      "es": "Añadir gasto fijo",
+      "zh": "添加固定支出"
+    },
+    "recurrence": {
+      "ar": "التكرار",
+      "ma": "التكرار",
+      "fr": "Fréquence",
+      "en": "Recurrence",
+      "es": "Frecuencia",
+      "zh": "重复周期"
+    },
+    "freq_weekly": {
+      "ar": "أسبوعي",
+      "ma": "كل سيمانة",
+      "fr": "Hebdomadaire",
+      "en": "Weekly",
+      "es": "Semanal",
+      "zh": "每周"
+    },
+    "freq_monthly": {
+      "ar": "شهري",
+      "ma": "كل شهر",
+      "fr": "Mensuel",
+      "en": "Monthly",
+      "es": "Mensual",
+      "zh": "每月"
+    },
+    "freq_quarterly": {
+      "ar": "كل 3 أشهر",
+      "ma": "كل 3 شهور",
+      "fr": "Trimestriel",
+      "en": "Quarterly",
+      "es": "Trimestral",
+      "zh": "每季度"
+    },
+    "freq_yearly": {
+      "ar": "سنوي",
+      "ma": "كل عام",
+      "fr": "Annuel",
+      "en": "Yearly",
+      "es": "Anual",
+      "zh": "每年"
+    },
+    "start_date": {
+      "ar": "تاريخ البدء",
+      "ma": "تاريخ البداية",
+      "fr": "Date de début",
+      "en": "Start Date",
+      "es": "Fecha de inicio",
+      "zh": "开始日期"
+    },
+    "next_due": {
+      "ar": "الاستحقاق القادم",
+      "ma": "المرة الجاية",
+      "fr": "Prochaine échéance",
+      "en": "Next Due",
+      "es": "Próximo cobro",
+      "zh": "下次到期"
+    },
+    "active": {
+      "ar": "مفعّل",
+      "ma": "خدام",
+      "fr": "Actif",
+      "en": "Active",
+      "es": "Activo",
+      "zh": "已启用"
+    },
+    "paused": {
+      "ar": "متوقف مؤقتاً",
+      "ma": "واقف",
+      "fr": "En pause",
+      "en": "Paused",
+      "es": "Pausado",
+      "zh": "已暂停"
+    },
+    "deduct_month": {
+      "ar": "خصم الالتزامات المستحقة",
+      "ma": "قطع الالتزامات دابا",
+      "fr": "Appliquer les charges dues",
+      "en": "Deduct Due Bills",
+      "es": "Aplicar gastos vencidos",
+      "zh": "立即扣除到期固定支出"
+    },
+    "deduct_day": {
+      "ar": "يوم الخصم (0-31)",
+      "ma": "نهار القطيع",
+      "fr": "Jour de prélèvement",
+      "en": "Deduction Day (0-31)",
+      "es": "Día de cobro",
+      "zh": "扣款日 (0-31)"
+    },
+    "auto_deducted_msg": {
+      "ar": "تم خصم {c} التزامات مستحقة تلقائياً",
+      "ma": "تقطعو {c} التزامات أوتوماتيكياً",
+      "fr": "{c} charge(s) fixe(s) prélevée(s)",
+      "en": "{c} due recurring bill(s) auto-deducted",
+      "es": "{c} gasto(s) fijo(s) deducido(s)",
+      "zh": "已自动扣除 {c} 项到期固定支出"
+    },
+    "add_goal": {
+      "ar": "إضافة حصالة / هدف",
+      "ma": "زيد حصالة",
+      "fr": "Ajouter objectif",
+      "en": "Add Savings Goal",
+      "es": "Añadir meta",
+      "zh": "添加储蓄目标"
+    },
+    "deposit_budget": {
+      "ar": "إيداع من الميزانية",
+      "ma": "لوح فالحصالة",
+      "fr": "Déposer du budget",
+      "en": "Deposit from Budget",
+      "es": "Depositar",
+      "zh": "从预算存入"
+    },
+    "target": {
+      "ar": "الهدف",
+      "ma": "الهدف",
+      "fr": "Objectif",
+      "en": "Target",
+      "es": "Meta",
+      "zh": "目标"
+    },
+    "saved": {
+      "ar": "المدخر",
+      "ma": "المدخر",
+      "fr": "Épargné",
+      "en": "Saved",
+      "es": "Ahorrado",
+      "zh": "已存"
+    },
+    "daily_limit": {
+      "ar": "الحد اليومي",
+      "ma": "السقف اليومي",
+      "fr": "Limite / jour",
+      "en": "Daily Limit",
+      "es": "Límite diario",
+      "zh": "每日限额"
+    },
+    "no_spend_day": {
+      "ar": "يوم بلا مصروف",
+      "ma": "نهار بلا مصروف",
+      "fr": "Jour sans dépense",
+      "en": "Zero-spend day",
+      "es": "Día sin gastos",
+      "zh": "零支出日"
+    },
+    "over_limit_day": {
+      "ar": "تجاوز الحد",
+      "ma": "فات السقف",
+      "fr": "Dépassé",
+      "en": "Over limit",
+      "es": "Excedido",
+      "zh": "超出限额"
+    },
+    "cloud_sync": {
+      "ar": "المزامنة السحابية",
+      "ma": "المزامنة السحابية",
+      "fr": "Synchronisation Cloud",
+      "en": "Cloud Sync",
+      "es": "Sincronización",
+      "zh": "云端同步"
+    },
+    "sync_now": {
+      "ar": "مزامنة الآن",
+      "ma": "زامن دابا",
+      "fr": "Synchroniser",
+      "en": "Sync Now",
+      "es": "Sincronizar",
+      "zh": "立即同步"
+    },
+    "sign_out": {
+      "ar": "تسجيل الخروج",
+      "ma": "خرج",
+      "fr": "Déconnexion",
+      "en": "Sign Out",
+      "es": "Cerrar sesión",
+      "zh": "退出登录"
+    },
+    "sync_ok": {
+      "ar": "متزامن",
+      "ma": "مزامن",
+      "fr": "Synchronisé",
+      "en": "Synced",
+      "es": "Sincronizado",
+      "zh": "已同步"
+    },
+    "sync_sy": {
+      "ar": "جاري المزامنة...",
+      "ma": "كيزامن...",
+      "fr": "Synchronisation...",
+      "en": "Syncing...",
+      "es": "Sincronizando...",
+      "zh": "同步中..."
+    },
+    "sync_off": {
+      "ar": "أوفلاين",
+      "ma": "أوفلاين",
+      "fr": "Hors ligne",
+      "en": "Offline",
+      "es": "Sin conexión",
+      "zh": "离线"
+    },
+    "sync_err": {
+      "ar": "تعذرت المزامنة",
+      "ma": "مشكل فالمزامنة",
+      "fr": "Erreur de sync",
+      "en": "Sync Error",
+      "es": "Error de sync",
+      "zh": "同步失败"
+    },
+    "account_switch_confirm": {
+      "ar": "تم تسجيل الدخول بحساب مختلف. هل تريد دمج البيانات المحلية أم استبدالها ببيانات السحابة؟",
+      "ma": "دخلتي بحساب آخر. واش تدمج البيانات ولا تبدلهم؟",
+      "fr": "Compte différent détecté. Fusionner les données locales ou remplacer ?",
+      "en": "Different account detected. Merge local data with cloud?",
+      "es": "Cuenta diferente detectada. ¿Fusionar datos locales?",
+      "zh": "检测到切换账号，是否将本地数据与云端合并？"
+    },
+    "language": {
+      "ar": "اللغة",
+      "ma": "اللغة",
+      "fr": "Langue",
+      "en": "Language",
+      "es": "Idioma",
+      "zh": "语言"
+    },
+    "theme": {
+      "ar": "المظهر",
+      "ma": "الشكل",
+      "fr": "Thème",
+      "en": "Theme",
+      "es": "Tema",
+      "zh": "主题"
+    },
+    "theme_sys": {
+      "ar": "النظام",
+      "ma": "السيستيم",
+      "fr": "Système",
+      "en": "System",
+      "es": "Sistema",
+      "zh": "跟随系统"
+    },
+    "theme_light": {
+      "ar": "فاتح",
+      "ma": "ضاوي",
+      "fr": "Clair",
+      "en": "Light",
+      "es": "Claro",
+      "zh": "浅色"
+    },
+    "theme_dark": {
+      "ar": "داكن",
+      "ma": "كحل",
+      "fr": "Sombre",
+      "en": "Dark",
+      "es": "Oscuro",
+      "zh": "深色"
+    },
+    "currency": {
+      "ar": "العملة الأساسية",
+      "ma": "العملة",
+      "fr": "Devise principale",
+      "en": "Main Currency",
+      "es": "Moneda principal",
+      "zh": "主货币"
+    },
+    "exchange_rates": {
+      "ar": "أسعار الصرف (مقابل الدرهم)",
+      "ma": "سعر الصرف (بالدرهم)",
+      "fr": "Taux de change (vs MAD)",
+      "en": "Exchange Rates (vs MAD)",
+      "es": "Tipos de cambio (vs MAD)",
+      "zh": "汇率设置（相对 MAD）"
+    },
+    "reset_rates": {
+      "ar": "استعادة الأسعار الافتراضية",
+      "ma": "رجّع أسعار الصرف",
+      "fr": "Réinitialiser les taux",
+      "en": "Reset Default Rates",
+      "es": "Restablecer tasas",
+      "zh": "恢复默认汇率"
+    },
+    "split_ratios": {
+      "ar": "نسب الموزع (المجموع 100%)",
+      "ma": "نسب التقسيم (100%)",
+      "fr": "Répartition (total 100%)",
+      "en": "Split Ratios (Sum 100%)",
+      "es": "Porcentajes (100%)",
+      "zh": "预算比例 (总计100%)"
+    },
+    "split_err": {
+      "ar": "يجب أن يكون مجموع النسب 100%",
+      "ma": "خاص المجموع يكون 100%",
+      "fr": "Le total doit être 100%",
+      "en": "Ratios must sum to 100%",
+      "es": "La suma debe ser 100%",
+      "zh": "比例总和必须为 100%"
+    },
+    "payday_label": {
+      "ar": "يوم استلام الراتب (1-31)",
+      "ma": "نهار الخلصة (1-31)",
+      "fr": "Jour de paie (1-31)",
+      "en": "Payday (1-31)",
+      "es": "Día de pago (1-31)",
+      "zh": "发薪日 (1-31)"
+    },
+    "monthly_debt_pay": {
+      "ar": "المخصص الشهري لسداد الديون",
+      "ma": "شحال مخصص للكريدي فالشهر",
+      "fr": "Mensualité dettes",
+      "en": "Monthly Debt Budget",
+      "es": "Pago mensual deuda",
+      "zh": "每月还债预算"
+    },
+    "category_caps": {
+      "ar": "حدود الصرف حسب الفئة",
+      "ma": "سقف المصاريف لكل فئة",
+      "fr": "Plafonds par catégorie",
+      "en": "Category Limits",
+      "es": "Límites por categoría",
+      "zh": "分类限额"
+    },
+    "security": {
+      "ar": "الأمان والتشفير",
+      "ma": "الأمان والتشفير",
+      "fr": "Sécurité & Chiffrement",
+      "en": "Security & Encryption",
+      "es": "Seguridad y Cifrado",
+      "zh": "安全与加密"
+    },
+    "aes_encryption": {
+      "ar": "تشفير AES-256-GCM مفعّل عند تفعيل الرمز السري",
+      "ma": "البيانات مشفّرة بـ AES-256-GCM",
+      "fr": "Chiffrement AES-256-GCM activé avec le PIN",
+      "en": "AES-256-GCM encryption enabled via PIN",
+      "es": "Cifrado AES-256-GCM activado con PIN",
+      "zh": "已通过 PIN 启用 AES-256-GCM 加密"
+    },
+    "set_pin": {
+      "ar": "تعيين رمز سري (6 أرقام)",
+      "ma": "دير كود سري (6 أرقام)",
+      "fr": "Définir code PIN (6 chiffres)",
+      "en": "Set 6-Digit PIN",
+      "es": "Configurar PIN (6 dígitos)",
+      "zh": "设置 6 位密码"
+    },
+    "change_pin": {
+      "ar": "تغيير الرمز السري",
+      "ma": "بدّل الكود السري",
+      "fr": "Modifier le PIN",
+      "en": "Change PIN",
+      "es": "Cambiar PIN",
+      "zh": "修改密码"
+    },
+    "disable_pin": {
+      "ar": "إلغاء الرمز السري",
+      "ma": "حيد الكود السري",
+      "fr": "Désactiver le PIN",
+      "en": "Disable PIN",
+      "es": "Desactivar PIN",
+      "zh": "关闭密码锁"
+    },
+    "biometric_unlock": {
+      "ar": "الفتح بالبصمة (WebAuthn)",
+      "ma": "فتح بالبصمة",
+      "fr": "Déverrouillage biométrique",
+      "en": "Biometric Unlock (WebAuthn)",
+      "es": "Desbloqueo biométrico",
+      "zh": "生物识别解锁"
+    },
+    "enter_pin": {
+      "ar": "أدخل الرمز السري (6 أرقام على الأقل)",
+      "ma": "دخل الكود السري (6 أرقام)",
+      "fr": "Entrez le code PIN (min 6)",
+      "en": "Enter PIN (min 6 digits)",
+      "es": "Ingresa tu PIN (mín. 6)",
+      "zh": "输入密码（至少6位）"
+    },
+    "confirm_pin": {
+      "ar": "أعد إدخال الرمز للتأكيد",
+      "ma": "عاود دخل الكود للتأكيد",
+      "fr": "Confirmez le PIN",
+      "en": "Confirm PIN",
+      "es": "Confirma tu PIN",
+      "zh": "确认密码"
+    },
+    "pin_mismatch": {
+      "ar": "الرمزان غير متطابقين",
+      "ma": "الكودات ما متشابهينش",
+      "fr": "Les codes PIN ne correspondent pas",
+      "en": "PINs do not match",
+      "es": "Los PIN no coinciden",
+      "zh": "两次输入的密码不一致"
+    },
+    "pin_too_short": {
+      "ar": "يجب أن لا يقل الرمز عن 6 أرقام أو أحرف",
+      "ma": "الكود خاصو يكون 6 أرقام على الأقل",
+      "fr": "Le PIN doit contenir au moins 6 caractères",
+      "en": "PIN must be at least 6 characters",
+      "es": "El PIN debe tener al menos 6 caracteres",
+      "zh": "密码长度至少为 6 位"
+    },
+    "wrong_pin": {
+      "ar": "رمز غير صحيح",
+      "ma": "الكود غالط",
+      "fr": "Code incorrect",
+      "en": "Incorrect PIN",
+      "es": "PIN incorrecto",
+      "zh": "密码错误"
+    },
+    "pin_locked": {
+      "ar": "محاولات كثيرة، يرجى الانتظار {c} ثانية",
+      "ma": "حاولتي بزاف، تسنا {c} ثانية",
+      "fr": "Trop d'essais, attendez {c}s",
+      "en": "Too many attempts, wait {c}s",
+      "es": "Demasiados intentos, espera {c}s",
+      "zh": "错误次数过多，请等待 {c} 秒"
+    },
+    "forgot_pin": {
+      "ar": "نسيت الرمز السري؟",
+      "ma": "نسيتي الكود؟",
+      "fr": "PIN oublié ?",
+      "en": "Forgot PIN?",
+      "es": "¿Olvidaste el PIN?",
+      "zh": "忘记密码？"
+    },
+    "bio_failed": {
+      "ar": "تعذر التحقق من البصمة، استخدم الرمز السري",
+      "ma": "ما قراش البصمة، دخل الكود",
+      "fr": "Échec biométrique, utilisez le PIN",
+      "en": "Biometric verification failed, use PIN",
+      "es": "Fallo biométrico, usa tu PIN",
+      "zh": "生物识别验证失败，请使用密码"
+    },
+    "data_backup": {
+      "ar": "البيانات والنسخ الاحتياطي",
+      "ma": "البيانات والنسخ الاحتياطي",
+      "fr": "Données & Sauvegarde",
+      "en": "Data & Backup",
+      "es": "Datos y Respaldo",
+      "zh": "数据与备份"
+    },
+    "export_csv": {
+      "ar": "تصدير CSV",
+      "ma": "تصدير CSV",
+      "fr": "Exporter CSV",
+      "en": "Export CSV",
+      "es": "Exportar CSV",
+      "zh": "导出 CSV"
+    },
+    "export_json": {
+      "ar": "نسخة احتياطية JSON",
+      "ma": "نسخة JSON",
+      "fr": "Sauvegarde JSON",
+      "en": "Backup JSON",
+      "es": "Respaldo JSON",
+      "zh": "备份 JSON"
+    },
+    "import_json": {
+      "ar": "استعادة نسخة JSON",
+      "ma": "رجّع نسخة JSON",
+      "fr": "Restaurer JSON",
+      "en": "Restore JSON",
+      "es": "Restaurar JSON",
+      "zh": "恢复 JSON"
+    },
+    "reset_all": {
+      "ar": "تصفير جميع البيانات",
+      "ma": "مسح كلشي",
+      "fr": "Réinitialiser tout",
+      "en": "Reset All Data",
+      "es": "Borrar todo",
+      "zh": "重置所有数据"
+    },
+    "backup_reminder": {
+      "ar": "مر أكثر من 7 أيام على آخر نسخة احتياطية",
+      "ma": "دازو كتر من 7 أيام بلا نسخة احتياطية",
+      "fr": "Plus de 7 jours sans sauvegarde",
+      "en": "7+ days since last backup",
+      "es": "Más de 7 días sin respaldo",
+      "zh": "距上次备份已超过 7 天"
+    },
+    "snooze_today": {
+      "ar": "تذكيري غداً",
+      "ma": "فكرني غدا",
+      "fr": "Reporter",
+      "en": "Snooze",
+      "es": "Posponer",
+      "zh": "今天不再提醒"
+    },
+    "voice_title": {
+      "ar": "الإدخال الصوتي الذكي",
+      "ma": "الإدخال الصوتي الذكي",
+      "fr": "Saisie vocale",
+      "en": "Smart Voice Entry",
+      "es": "Entrada por voz",
+      "zh": "智能语音记账"
+    },
+    "voice_hint": {
+      "ar": "مثال: قهوة 15 وطاكسي 25",
+      "ma": "مثال: قهوة 15 وطاكسي 25",
+      "fr": "Ex : café 15 et taxi 25",
+      "en": "Ex: coffee 15 and taxi 25",
+      "es": "Ej: café 15 y taxi 25",
+      "zh": "例：咖啡 15 出租车 25"
+    },
+    "voice_listen": {
+      "ar": "استمع الآن",
+      "ma": "هضر دابا",
+      "fr": "Écouter",
+      "en": "Listen",
+      "es": "Escuchar",
+      "zh": "开始语音"
+    },
+    "voice_listening": {
+      "ar": "جاري الاستماع... تحدث الآن",
+      "ma": "كنسمع لك... هضر دابا",
+      "fr": "Écoute en cours...",
+      "en": "Listening... Speak now",
+      "es": "Escuchando...",
+      "zh": "正在聆听，请说话..."
+    },
+    "voice_unsupported": {
+      "ar": "التعرف الصوتي غير مدعوم في هذا المتصفح",
+      "ma": "الصوت ما خدامش فهاد المتصفح",
+      "fr": "Reconnaissance vocale non supportée",
+      "en": "Voice recognition not supported in this browser",
+      "es": "Reconocimiento de voz no compatible",
+      "zh": "当前浏览器不支持语音识别"
+    },
+    "voice_no_match": {
+      "ar": "لم يتم التعرف على مبلغ، حاول ذكر اسم الفئة والرقم",
+      "ma": "ما تفهمش المبلغ، عاود قول السمية والرقم",
+      "fr": "Aucun montant détecté, réessayez",
+      "en": "No expense amount detected, please try again",
+      "es": "No se detectó ningún monto",
+      "zh": "未识别到金额，请重试"
+    },
+    "voice_added": {
+      "ar": "تمت إضافة {c} مصاريف بالصوت",
+      "ma": "تزادو {c} مصاريف بالصوت",
+      "fr": "{c} dépense(s) ajoutée(s) par la voix",
+      "en": "Added {c} expense(s) by voice",
+      "es": "Se añadieron {c} gasto(s) por voz",
+      "zh": "已通过语音添加 {c} 笔支出"
+    },
+    "ob_welcome": {
+      "ar": "مرحباً بك في FlousPay",
+      "ma": "مرحبا بيك فـ FlousPay",
+      "fr": "Bienvenue sur FlousPay",
+      "en": "Welcome to FlousPay",
+      "es": "Bienvenido a FlousPay",
+      "zh": "欢迎使用 FlousPay"
+    },
+    "ob_subtitle": {
+      "ar": "مساعدك الذكي للميزانية والحسابات والديون بتشفير محلي ومزامنة سحابية",
+      "ma": "نظّم فلوسك، الحسابات، الكريدي والحصالة ديالك بكل سهولة",
+      "fr": "Gérez budget, comptes, dettes et épargne hors ligne et dans le cloud",
+      "en": "Offline-first multi-account budget, debt & envelope manager with E2EE & sync",
+      "es": "Tu gestor de presupuesto, cuentas, deudas y ahorros",
+      "zh": "离线优先的多账户预算、债务与信封储蓄管家"
+    },
+    "sign_in_google": {
+      "ar": "المتابعة بحساب Google",
+      "ma": "دخل بحساب Google",
+      "fr": "Continuer avec Google",
+      "en": "Sign in with Google",
+      "es": "Continuar con Google",
+      "zh": "使用 Google 账号登录"
+    },
+    "next": {
+      "ar": "التالي",
+      "ma": "التالي",
+      "fr": "Suivant",
+      "en": "Next",
+      "es": "Siguiente",
+      "zh": "下一步"
+    },
+    "finish": {
+      "ar": "ابدأ الآن",
+      "ma": "بدا دابا",
+      "fr": "Commencer",
+      "en": "Get Started",
+      "es": "Empezar",
+      "zh": "开始使用"
+    },
+    "hide_numbers": {
+      "ar": "إخفاء الأرقام",
+      "ma": "خبّي الأرقام",
+      "fr": "Masquer les montants",
+      "en": "Hide Numbers",
+      "es": "Ocultar cifras",
+      "zh": "隐藏金额"
+    },
+    "q_coffee": {
+      "ar": "قهوة",
+      "ma": "قهوة",
+      "fr": "Café",
+      "en": "Coffee",
+      "es": "Café",
+      "zh": "咖啡"
+    },
+    "q_taxi": {
+      "ar": "طاكسي",
+      "ma": "طاكسي",
+      "fr": "Taxi",
+      "en": "Taxi",
+      "es": "Taxi",
+      "zh": "出租车"
+    },
+    "q_topup": {
+      "ar": "تعبئة",
+      "ma": "روشارج",
+      "fr": "Recharge",
+      "en": "Top-up",
+      "es": "Recarga",
+      "zh": "话费充值"
+    }
+  }
+}

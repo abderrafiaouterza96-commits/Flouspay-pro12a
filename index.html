@@ -1,0 +1,1894 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="system">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#047857" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="FlousPay v12.0 — Offline-first multi-account budget, envelopes, debts, and encrypted cloud sync PWA." />
+  <title>FlousPay</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <style>
+    :root {
+      --bg: #F4F6F5;
+      --surface: #FFFFFF;
+      --surface-2: #E9EFEA;
+      --primary: #047857;
+      --primary-hover: #065F46;
+      --primary-light: #10B981;
+      --primary-soft: rgba(4, 120, 87, 0.11);
+      --accent: #D97706;
+      --accent-soft: rgba(217, 119, 6, 0.13);
+      --ok: #059669;
+      --warn: #D97706;
+      --err: #DC2626;
+      --err-soft: rgba(220, 38, 38, 0.12);
+      --info: #2563EB;
+      --purple: #7C3AED;
+      --text: #111827;
+      --muted: #6B7280;
+      --border: #D1D5DB;
+      --shadow: 0 4px 18px rgba(17, 24, 39, 0.06);
+      --radius: 13px;
+      --radius-sm: 9px;
+      --sidebar-w: 204px;
+      --topbar-h: 50px;
+      --botnav-h: 56px;
+      color-scheme: light;
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0B1310;
+      --surface: #13201B;
+      --surface-2: #1D2F28;
+      --primary: #10B981;
+      --primary-hover: #059669;
+      --primary-light: #34D399;
+      --primary-soft: rgba(16, 185, 129, 0.16);
+      --accent: #F59E0B;
+      --accent-soft: rgba(245, 158, 11, 0.16);
+      --ok: #10B981;
+      --warn: #F59E0B;
+      --err: #EF4444;
+      --err-soft: rgba(239, 68, 68, 0.16);
+      --info: #60A5FA;
+      --purple: #A78BFA;
+      --text: #F3F4F6;
+      --muted: #9CA3AF;
+      --border: #2D3F37;
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+      color-scheme: dark;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root[data-theme="system"] {
+        --bg: #0B1310;
+        --surface: #13201B;
+        --surface-2: #1D2F28;
+        --primary: #10B981;
+        --primary-hover: #059669;
+        --primary-light: #34D399;
+        --primary-soft: rgba(16, 185, 129, 0.16);
+        --accent: #F59E0B;
+        --accent-soft: rgba(245, 158, 11, 0.16);
+        --ok: #10B981;
+        --warn: #F59E0B;
+        --err: #EF4444;
+        --err-soft: rgba(239, 68, 68, 0.16);
+        --info: #60A5FA;
+        --purple: #A78BFA;
+        --text: #F3F4F6;
+        --muted: #9CA3AF;
+        --border: #2D3F37;
+        --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+        color-scheme: dark;
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-size: 13px;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    @media (min-width: 768px) {
+      html { font-size: 14px; }
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      max-width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Arabic', 'PingFang SC', sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    [hidden] { display: none !important; }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      min-height: 36px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      min-width: 0;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    svg, canvas, img {
+      max-width: 100%;
+    }
+
+    /* Typography & Utility Classes */
+    .num { font-variant-numeric: tabular-nums; }
+    .hero-metric {
+      font-size: clamp(1.18rem, 4.6vw, 1.5rem);
+      font-weight: 800;
+      line-height: 1.2;
+      word-break: break-word;
+    }
+    .sub-metric {
+      font-size: clamp(0.95rem, 3.4vw, 1.18rem);
+      font-weight: 700;
+      margin-top: 3px;
+      word-break: break-word;
+    }
+    .muted { color: var(--muted); font-size: 0.85rem; }
+    .ok { color: var(--ok); }
+    .warn { color: var(--warn); }
+    .err { color: var(--err); }
+    .row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; min-width: 0; }
+    .stack { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr)); gap: 8px; }
+
+    .card, .exec-grid > *, .grid-2 > *, .grid-3 > *, .view, .main-area {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin: 0 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 12px;
+      min-height: 38px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: transform 0.12s ease, background-color 0.15s ease, opacity 0.15s ease;
+      white-space: nowrap;
+      max-width: 100%;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-soft { background: var(--primary-soft); color: var(--primary); }
+    .btn-outline { background: var(--surface-2); border: 1px solid var(--border); }
+    .btn-danger { background: var(--err-soft); color: var(--err); }
+    .btn-sm { min-height: 32px; padding: 5px 10px; font-size: 0.82rem; border-radius: 8px; }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      min-height: 34px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 15px;
+      flex: 0 0 auto;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .badge-ok { background: var(--primary-soft); color: var(--primary); border-color: transparent; }
+    .badge-warn { background: var(--accent-soft); color: var(--warn); border-color: transparent; }
+    .badge-err { background: var(--err-soft); color: var(--err); border-color: transparent; }
+
+    .banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .banner-warn { background: var(--accent-soft); border: 1px solid var(--warn); color: var(--warn); }
+    .banner-err { background: var(--err-soft); border: 1px solid var(--err); color: var(--err); }
+    .banner-ok { background: var(--primary-soft); border: 1px solid var(--primary); color: var(--primary); }
+
+    .progress-track {
+      width: 100%;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--primary);
+      transition: width 0.3s ease;
+    }
+
+    /* ---------------- Lock Screen (#lock) ---------------- */
+    #lock {
+      position: fixed;
+      inset: 0;
+      z-index: 9000;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-y: auto;
+    }
+
+    .lock-card {
+      width: 100%;
+      max-width: 310px;
+      margin: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 16px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .lock-logo {
+      width: 46px;
+      height: 46px;
+      margin: 0 auto 8px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #047857, #10B981);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .pin-dots {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 12px 0 8px;
+      direction: ltr;
+    }
+
+    .pin-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      background: transparent;
+      transition: background-color 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .pin-dot.filled {
+      background: var(--primary);
+      border-color: var(--primary);
+      transform: scale(1.1);
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+      direction: ltr;
+    }
+
+    .pad-key {
+      height: 46px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.12s ease, transform 0.1s ease;
+    }
+
+    .pad-key:active {
+      transform: scale(0.94);
+      background: var(--primary-soft);
+    }
+
+    /* ---------------- Onboarding (#ob) ---------------- */
+    #ob {
+      position: fixed;
+      inset: 0;
+      z-index: 8000;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      overflow-y: auto;
+    }
+
+    .ob-card {
+      width: 100%;
+      max-width: 420px;
+      margin: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .ob-hero {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    /* ---------------- App Shell, Topbar & Adaptive Navigation ---------------- */
+    #appShell {
+      min-height: 100dvh;
+      width: 100%;
+      max-width: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--topbar-h);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 0 10px;
+      backdrop-filter: blur(8px);
+      max-width: 100%;
+    }
+
+    .brand-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      font-size: 14.5px;
+      color: var(--primary);
+      min-width: 0;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #047857, #10B981);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .month-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2px 3px;
+      flex-shrink: 0;
+    }
+
+    .month-bar button {
+      width: 28px;
+      height: 28px;
+      min-height: 28px;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .month-bar span {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 0 4px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 479px) {
+      .topbar .brand-text { display: none; }
+      #syncStatusTxt { display: none; }
+      #syncBadge { padding: 4px 7px; }
+    }
+
+    .main-area {
+      flex: 1;
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 10px 10px calc(var(--botnav-h) + 74px + env(safe-area-inset-bottom));
+    }
+
+    /* Navigation: Mobile Bottom Bar (< 768px) -> Desktop Fixed Sidebar (>= 768px) */
+    #nav {
+      position: fixed;
+      bottom: 0;
+      inset-inline: 0;
+      z-index: 200;
+      height: calc(var(--botnav-h) + env(safe-area-inset-bottom));
+      padding-bottom: env(safe-area-inset-bottom);
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    #nav::-webkit-scrollbar { display: none; }
+
+    .nav-brand-desktop {
+      display: none;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-start;
+      width: 100%;
+      min-width: max-content;
+      padding: 3px 5px;
+      gap: 2px;
+    }
+
+    .nav-btn {
+      flex: 1 0 auto;
+      min-width: 56px;
+      min-height: 44px;
+      padding: 4px 6px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      color: var(--muted);
+      font-size: 10.5px;
+      font-weight: 600;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-btn .nav-ic { font-size: 16px; line-height: 1; }
+    .nav-btn.active {
+      color: var(--primary);
+      background: var(--primary-soft);
+      font-weight: 700;
+    }
+
+    /* Executive Multi-Column Grid */
+    .exec-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    /* Floating Action Buttons */
+    .fab-stack {
+      position: fixed;
+      bottom: calc(var(--botnav-h) + 12px + env(safe-area-inset-bottom));
+      inset-inline-end: 12px;
+      z-index: 250;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: center;
+    }
+
+    #bAdd {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 22px;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(4, 120, 87, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #bMic {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      font-size: 17px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #bMic.listening {
+      background: var(--err);
+      color: #FFFFFF;
+      border-color: var(--err);
+      animation: pulseMic 1.2s infinite;
+    }
+
+    @keyframes pulseMic {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    /* Tablet & Desktop Layout Breakpoint (>= 768px) */
+    @media (min-width: 768px) {
+      .topbar {
+        padding-inline-start: calc(var(--sidebar-w) + 16px);
+        padding-inline-end: 18px;
+      }
+
+      .topbar .brand-pill {
+        display: none;
+      }
+
+      #nav {
+        top: 0;
+        bottom: 0;
+        inset-inline-end: auto;
+        inset-inline-start: 0;
+        width: var(--sidebar-w);
+        height: 100dvh;
+        flex-direction: column;
+        align-items: stretch;
+        border-top: none;
+        border-inline-end: 1px solid var(--border);
+        padding: 12px 10px;
+        overflow-y: auto;
+      }
+
+      .nav-brand-desktop {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 8px 14px;
+        margin-bottom: 6px;
+        border-bottom: 1px solid var(--border);
+        font-size: 17px;
+        font-weight: 800;
+        color: var(--primary);
+      }
+
+      .nav-list {
+        flex-direction: column;
+        align-items: stretch;
+        min-width: 0;
+        padding: 0;
+        gap: 4px;
+      }
+
+      .nav-btn {
+        flex: 0 0 auto;
+        width: 100%;
+        min-height: 40px;
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 10px;
+        padding: 8px 12px;
+        font-size: 13px;
+      }
+
+      .main-area {
+        padding-inline-start: calc(var(--sidebar-w) + 18px);
+        padding-inline-end: 18px;
+        padding-top: 14px;
+        padding-bottom: 32px;
+        max-width: none;
+      }
+
+      /* 2-up balanced grid on 768px-1099px so cards are never cramped */
+      .exec-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .span-12 { grid-column: span 6; }
+      .span-8 { grid-column: span 6; }
+      .span-6 { grid-column: span 3; }
+      .span-4 { grid-column: span 3; }
+
+      .fab-stack {
+        bottom: 18px;
+        inset-inline-end: 18px;
+      }
+    }
+
+    @media (min-width: 1100px) {
+      :root {
+        --sidebar-w: 224px;
+      }
+
+      .exec-grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+      }
+
+      .span-12 { grid-column: span 12; }
+      .span-8 { grid-column: span 8; }
+      .span-6 { grid-column: span 6; }
+      .span-4 { grid-column: span 4; }
+    }
+
+    /* List Items */
+    .list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid transparent;
+      min-width: 0;
+    }
+
+    .list-item:hover {
+      border-color: var(--border);
+    }
+
+    .tx-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex: 0 0 34px;
+    }
+
+    .seg-tabs {
+      display: inline-flex;
+      gap: 3px;
+      padding: 3px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      max-width: 100%;
+    }
+
+    .seg-tab {
+      padding: 5px 10px;
+      min-height: 32px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .seg-tab.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Modals */
+    #modalBackdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 5000;
+      background: rgba(0, 0, 0, 0.52);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+
+    @media (min-width: 640px) {
+      #modalBackdrop {
+        align-items: center;
+        padding: 16px;
+      }
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 460px;
+      max-height: 86dvh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px 18px 0 0;
+      padding: 16px 14px calc(16px + env(safe-area-inset-bottom));
+      box-shadow: var(--shadow);
+    }
+
+    @media (min-width: 640px) {
+      .modal-panel {
+        border-radius: 18px;
+        padding: 18px;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: calc(var(--botnav-h) + 20px);
+      inset-inline-start: 50%;
+      transform: translateX(-50%);
+      z-index: 9500;
+      background: #111827;
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+      max-width: 92vw;
+    }
+
+    [dir="rtl"] #toast {
+      transform: translateX(50%);
+    }
+
+    /* Print Container (#rp) */
+    #rp {
+      display: none;
+    }
+
+    @media print {
+      #lock, #ob, #appShell, #modalBackdrop, #toast, .fab-stack, .no-print {
+        display: none !important;
+      }
+      #rp {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Lock Screen (#lock) with 6-Digit PIN Keypad & Biometric Unlock -->
+  <section id="lock" hidden aria-label="Security Lock">
+    <div class="lock-card">
+      <div class="lock-logo" aria-hidden="true">F</div>
+      <h1 style="margin:0;font-size:20px;">FlousPay</h1>
+      <p id="lockPrompt" class="muted" data-i="enter_pin" style="margin:6px 0 0;">أدخل الرمز السري (6 أرقام على الأقل)</p>
+
+      <div id="pinDots" class="pin-dots" aria-label="PIN progress">
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+      </div>
+
+      <div id="lockBanner" class="banner banner-warn" hidden style="justify-content:center;margin-bottom:8px;"></div>
+      <div id="lockErr" class="err" style="min-height:20px;font-size:13px;font-weight:600;"></div>
+
+      <div class="keypad" role="group" aria-label="PIN Keypad">
+        <button type="button" class="pad-key" data-pad="1">1</button>
+        <button type="button" class="pad-key" data-pad="2">2</button>
+        <button type="button" class="pad-key" data-pad="3">3</button>
+        <button type="button" class="pad-key" data-pad="4">4</button>
+        <button type="button" class="pad-key" data-pad="5">5</button>
+        <button type="button" class="pad-key" data-pad="6">6</button>
+        <button type="button" class="pad-key" data-pad="7">7</button>
+        <button type="button" class="pad-key" data-pad="8">8</button>
+        <button type="button" class="pad-key" data-pad="9">9</button>
+        <button type="button" id="bBio" class="pad-key" title="Biometric Unlock" aria-label="Biometric Unlock">👆</button>
+        <button type="button" class="pad-key" data-pad="0">0</button>
+        <button type="button" id="bPinBack" class="pad-key" aria-label="Backspace">⌫</button>
+      </div>
+
+      <button type="button" id="bForgotPin" class="btn btn-soft btn-sm" data-i="forgot_pin" style="margin-top:16px;width:100%;">نسيت الرمز السري؟</button>
+    </div>
+  </section>
+
+  <!-- 2. Onboarding (#ob) -->
+  <section id="ob" hidden aria-label="Onboarding">
+    <div class="ob-card stack">
+      <div class="ob-hero">
+        <div class="lock-logo" aria-hidden="true">F</div>
+        <h1 data-i="ob_welcome" style="margin:0 0 6px;font-size:22px;">مرحباً بك في FlousPay</h1>
+        <p class="muted" data-i="ob_subtitle" style="margin:0;">مساعدك الذكي للميزانية والحسابات والديون بتشفير محلي ومزامنة سحابية</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="obLang" data-i="language">اللغة</label>
+          <select id="obLang">
+            <option value="ar">العربية</option>
+            <option value="ma">الدارجة</option>
+            <option value="fr">Français</option>
+            <option value="en">English</option>
+            <option value="es">Español</option>
+            <option value="zh">中文</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="obCur" data-i="currency">العملة الأساسية</label>
+          <select id="obCur">
+            <option value="MAD">MAD (درهم)</option>
+            <option value="EUR">EUR (€)</option>
+            <option value="USD">USD ($)</option>
+            <option value="SAR">SAR</option>
+            <option value="AED">AED</option>
+            <option value="GBP">GBP (£)</option>
+            <option value="CNY">CNY (¥)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="obIncome" data-i="income">الدخل الشهري</label>
+          <input id="obIncome" type="number" min="0" step="any" placeholder="0" />
+        </div>
+        <div class="field">
+          <label for="obMode" data-i="budget_mode">نظام الميزانية</label>
+          <select id="obMode">
+            <option value="split" data-i="mode_split">الموزع الذكي (60/20/20)</option>
+            <option value="envelopes" data-i="mode_envelopes">الأظرفة الصفرية (Envelopes)</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="button" id="bObGoogle" class="btn btn-outline" data-i="sign_in_google">المتابعة بحساب Google</button>
+      <button type="button" id="bObFinish" class="btn btn-primary" data-i="finish">ابدأ الآن</button>
+    </div>
+  </section>
+
+  <!-- 3. Main Application Shell (#appShell) -->
+  <div id="appShell">
+    <header class="topbar no-print">
+      <div class="brand-pill">
+        <span class="brand-mark">F</span>
+        <span class="brand-text">FlousPay</span>
+      </div>
+
+      <div class="month-bar" role="group" aria-label="Month selector">
+        <button type="button" id="bPrevMonth" aria-label="Previous month">‹</button>
+        <span id="monthLabel">2026-12</span>
+        <button type="button" id="bNextMonth" aria-label="Next month">›</button>
+      </div>
+
+      <div class="topbar-actions">
+        <span id="syncBadge" class="badge">● <span id="syncStatusTxt" data-i="sync_off">أوفلاين</span></span>
+        <button type="button" id="bEye" class="icon-btn" data-t="hide_numbers" title="Hide Numbers" aria-label="Hide Numbers">👁️</button>
+        <button type="button" id="bTheme" class="icon-btn" data-t="theme" title="Theme" aria-label="Theme">🌓</button>
+      </div>
+    </header>
+
+    <!-- Adaptive Navigation: Bottom Nav (< 768px) / Fixed Sidebar (>= 768px) -->
+    <nav id="nav" class="no-print" aria-label="Primary Navigation">
+      <div class="nav-brand-desktop">
+        <span class="brand-mark">F</span>
+        <span>FlousPay</span>
+      </div>
+      <div class="nav-list">
+        <button type="button" class="nav-btn active" data-tab="dashboard">
+          <span class="nav-ic">📊</span>
+          <span data-i="tab_budget">الميزانية</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="accounts">
+          <span class="nav-ic">🏦</span>
+          <span data-i="accounts">الحسابات</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="envelopes">
+          <span class="nav-ic">✉️</span>
+          <span data-i="envelopes">الأظرفة</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="debts">
+          <span class="nav-ic">💳</span>
+          <span data-i="tab_debts">الديون</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="fixed">
+          <span class="nav-ic">📅</span>
+          <span data-i="tab_fixed">الالتزامات</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="goals">
+          <span class="nav-ic">🎯</span>
+          <span data-i="tab_goals">الأهداف</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="calendar">
+          <span class="nav-ic">🗓️</span>
+          <span data-i="tab_calendar">التقويم</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="settings">
+          <span class="nav-ic">⚙️</span>
+          <span data-i="tab_settings">الإعدادات</span>
+        </button>
+      </div>
+    </nav>
+
+    <main class="main-area">
+      <!-- Dynamic Alert Banners -->
+      <div id="warn90" class="banner banner-err" hidden>
+        <span data-i="budget_warn_90">تحذير: تجاوزت 90% من ميزانية الشهر!</span>
+      </div>
+      <div id="dueBanner" class="banner banner-warn" hidden>
+        <span id="dueBannerTxt"></span>
+        <button type="button" id="bViewDueDebts" class="btn btn-sm btn-outline" data-i="tab_debts">الديون</button>
+      </div>
+      <div id="bakBanner" class="banner banner-warn" hidden>
+        <span data-i="backup_reminder">مر أكثر من 7 أيام على آخر نسخة احتياطية</span>
+        <div class="row">
+          <button type="button" id="bBakNow" class="btn btn-sm btn-primary" data-i="export_json">نسخة احتياطية JSON</button>
+          <button type="button" id="bSnoozeBak" class="btn btn-sm btn-outline" data-i="snooze_today">تذكيري غداً</button>
+        </div>
+      </div>
+
+      <!-- TAB 1: Executive Dashboard & Budget -->
+      <section id="view-dashboard" class="view">
+        <div class="exec-grid">
+          <!-- Net Worth Card -->
+          <article class="card span-4" id="nwCard">
+            <div class="card-title">
+              <span data-i="net_worth">صافي الثروة</span>
+              <span class="badge badge-ok" id="nwBadge">0</span>
+            </div>
+            <div id="nwVal" class="num hero-metric">0</div>
+            <div class="row-between muted" style="margin-top:8px;">
+              <span><span data-i="total_assets">الأصول</span>: <strong id="nwAssets" class="ok num">0</strong></span>
+              <span><span data-i="total_liabilities">الالتزامات</span>: <strong id="nwLiab" class="err num">0</strong></span>
+            </div>
+          </article>
+
+          <!-- Cash Flow Card -->
+          <article class="card span-4" id="cfCard">
+            <div class="card-title">
+              <span data-i="cash_flow">التدفق النقدي</span>
+              <span class="badge" id="cfRateBadge">0%</span>
+            </div>
+            <div id="cfNetVal" class="num hero-metric">0</div>
+            <div class="row-between muted" style="margin-top:8px;">
+              <span><span data-i="inflow">الوارد</span>: <strong id="cfIn" class="ok num">0</strong></span>
+              <span><span data-i="outflow">الصادر</span>: <strong id="cfOut" class="warn num">0</strong></span>
+            </div>
+          </article>
+
+          <!-- Monthly Budget Hero Card -->
+          <article class="card span-4" id="budgetHeroCard">
+            <div class="card-title">
+              <span data-i="income">الدخل الشهري</span>
+              <div class="row" style="gap:6px;">
+                <button type="button" id="bRecordIncome" class="btn btn-sm btn-soft" data-i="record_income">+ دخل</button>
+                <button type="button" id="bEditIncome" class="btn btn-sm btn-outline" data-i="edit_income">تعديل</button>
+              </div>
+            </div>
+            <div id="heroIncome" class="num hero-metric">0</div>
+            <div class="row-between muted" style="margin-top:8px;">
+              <span><span data-i="spent">المصروف</span>: <strong id="heroSpent" class="num">0</strong></span>
+              <span><span data-i="remaining">المتبقي</span>: <strong id="heroRem" class="ok num">0</strong></span>
+            </div>
+          </article>
+
+          <!-- Accounts Strip Card -->
+          <article class="card span-6">
+            <div class="card-title">
+              <span data-i="accounts">الحسابات والمحافظ</span>
+              <div class="row" style="gap:6px;">
+                <button type="button" id="bDashTransfer" class="btn btn-sm btn-soft" data-i="record_transfer">تحويل</button>
+                <button type="button" id="bDashAccManage" class="btn btn-sm btn-outline" data-i="add_account">+ حساب</button>
+              </div>
+            </div>
+            <div id="dashAccounts" class="grid-2"></div>
+          </article>
+
+          <!-- Dual Budget Card (Smart Split 60/20/20 or Envelopes Summary) -->
+          <article class="card span-6">
+            <div class="card-title">
+              <span id="dashBudgetTitle" data-i="smart_split">الموزع الذكي</span>
+              <div class="seg-tabs">
+                <button type="button" class="seg-tab active" data-bmode="split" data-i="mode_split">60/20/20</button>
+                <button type="button" class="seg-tab" data-bmode="envelopes" data-i="envelopes">الأظرفة</button>
+              </div>
+            </div>
+            <div id="dashBudgetBody" class="stack"></div>
+          </article>
+
+          <!-- Analytics: Safe Daily, EOM Forecast, MoM & Month Stats -->
+          <article class="card span-12">
+            <div class="grid-3">
+              <div>
+                <div class="muted" data-i="safe_daily">الميزانية اليومية الآمنة</div>
+                <div id="safeDailyVal" class="num sub-metric">—</div>
+              </div>
+              <div>
+                <div class="muted" data-i="forecast_eom">توقع نهاية الشهر</div>
+                <div id="forecastVal" class="num sub-metric">—</div>
+              </div>
+              <div>
+                <div class="muted" data-i="month_cmp">مقارنة بالشهر السابق</div>
+                <div id="momVal" class="num sub-metric">—</div>
+              </div>
+              <div>
+                <div class="muted" data-i="daily_avg">المتوسط اليومي</div>
+                <div id="dailyAvgVal" class="num sub-metric">—</div>
+              </div>
+              <div>
+                <div class="muted" data-i="largest_exp">أكبر مصروف</div>
+                <div id="largestExpVal" class="num sub-metric">—</div>
+              </div>
+              <div>
+                <div class="muted" data-i="top_day">أكثر يوم صرفاً</div>
+                <div id="topDayVal" class="sub-metric">—</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Charts Section -->
+          <article class="card span-6">
+            <h2 class="card-title" data-i="chart_donut">توزيع الفئات</h2>
+            <div id="chartDonut"></div>
+          </article>
+
+          <article class="card span-6">
+            <h2 class="card-title" data-i="chart_sankey">تدفق الدخل</h2>
+            <div id="chartSankey"></div>
+          </article>
+
+          <article class="card span-12">
+            <h2 class="card-title" data-i="chart_cashflow">التدفق النقدي وصافي الثروة</h2>
+            <div id="chartYearly"></div>
+          </article>
+
+          <!-- Quick Entry & Transactions Ledger -->
+          <article class="card span-12">
+            <div class="row-between" style="margin-bottom:12px;">
+              <h2 class="card-title" style="margin:0;" data-i="expenses_list">سجل المعاملات</h2>
+              <div class="row">
+                <div id="quickButtons" class="row" style="flex-wrap:wrap;gap:6px;"></div>
+                <button type="button" id="bCloseMonth" class="btn btn-sm btn-outline" data-i="close_month">إغلاق الشهر</button>
+              </div>
+            </div>
+
+            <div class="grid-3" style="margin-bottom:12px;">
+              <input id="txSearch" type="search" data-p="search_hint" placeholder="بحث بالملاحظة أو الفئة..." />
+              <select id="txTypeFilter">
+                <option value="all" data-i="all">الكل</option>
+                <option value="expense" data-i="tx_type_expense">مصروف</option>
+                <option value="income" data-i="tx_type_income">دخل</option>
+                <option value="transfer" data-i="tx_type_transfer">تحويل</option>
+              </select>
+              <select id="txCatFilter">
+                <option value="all" data-i="all">الكل</option>
+              </select>
+              <select id="txAccFilter">
+                <option value="all" data-i="all">الكل</option>
+              </select>
+            </div>
+
+            <div id="txList" class="stack"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- TAB 2: Accounts & Transfers -->
+      <section id="view-accounts" class="view" hidden>
+        <div class="stack">
+          <div class="card row-between">
+            <div>
+              <h2 style="margin:0;font-size:18px;" data-i="accounts">الحسابات والمحافظ</h2>
+              <p class="muted" data-i="transfer_excluded_note" style="margin:4px 0 0;">التحويلات الداخلية لا تُحتسب ضمن الدخل أو المصاريف</p>
+            </div>
+            <div class="row">
+              <button type="button" id="bNewTransfer" class="btn btn-soft" data-i="record_transfer">تحويل داخلي</button>
+              <button type="button" id="bAddAccount" class="btn btn-primary" data-i="add_account">+ إضافة حساب</button>
+            </div>
+          </div>
+
+          <div id="accountsList" class="grid-2"></div>
+
+          <div class="card">
+            <h3 class="card-title" data-i="transfer">التحويلات الداخلية</h3>
+            <div id="transfersList" class="stack"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: Zero-Based Envelopes -->
+      <section id="view-envelopes" class="view" hidden>
+        <div class="stack">
+          <div id="tbbBanner" class="card row-between">
+            <div>
+              <div class="muted" data-i="to_be_budgeted">متاح للتوزيع</div>
+              <div id="tbbVal" class="num hero-metric">0</div>
+            </div>
+            <div class="row" style="flex-wrap:wrap;">
+              <button type="button" id="bEnvTransfer" class="btn btn-soft" data-i="envelope_transfer">نقل بين الأظرفة</button>
+              <button type="button" id="bRolloverEnv" class="btn btn-outline" data-i="rollover">ترحيل السابق</button>
+              <button type="button" id="bAutoFundEnv" class="btn btn-primary" data-i="assign_envelope">تخصيص تلقائي</button>
+            </div>
+          </div>
+
+          <div id="envelopesList" class="grid-2"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: Debts & Lent -->
+      <section id="view-debts" class="view" hidden>
+        <div class="stack">
+          <div class="card row-between">
+            <div class="seg-tabs">
+              <button type="button" class="seg-tab active" data-dkind="owe" data-i="owe_tab">ديوني</button>
+              <button type="button" class="seg-tab" data-dkind="lent" data-i="lent_tab">سلف أقرضتها</button>
+            </div>
+            <div class="row">
+              <button type="button" id="bAddDebt" class="btn btn-primary" data-i="add_debt">+ إضافة دين</button>
+              <button type="button" id="bAddLent" class="btn btn-soft" data-i="add_lent">+ إضافة سلف</button>
+            </div>
+          </div>
+
+          <div id="snowballCard" class="card">
+            <div class="card-title">
+              <span data-i="snowball">طريقة كرة الثلج</span>
+              <span id="debtFreeBadge" class="badge badge-ok"></span>
+            </div>
+            <div id="snowballBody" class="stack"></div>
+          </div>
+
+          <div id="debtsList" class="grid-2"></div>
+        </div>
+      </section>
+
+      <!-- TAB 5: Recurring Fixed Bills -->
+      <section id="view-fixed" class="view" hidden>
+        <div class="stack">
+          <div class="card row-between">
+            <h2 style="margin:0;font-size:18px;" data-i="tab_fixed">الالتزامات المتكررة</h2>
+            <div class="row">
+              <button type="button" id="bDeductFixed" class="btn btn-soft" data-i="deduct_month">خصم الالتزامات المستحقة</button>
+              <button type="button" id="bAddFixed" class="btn btn-primary" data-i="add_fixed">+ إضافة التزام</button>
+            </div>
+          </div>
+
+          <div id="fixedList" class="grid-2"></div>
+        </div>
+      </section>
+
+      <!-- TAB 6: Savings Goals -->
+      <section id="view-goals" class="view" hidden>
+        <div class="stack">
+          <div class="card row-between">
+            <h2 style="margin:0;font-size:18px;" data-i="tab_goals">أهداف الادخار</h2>
+            <button type="button" id="bAddGoal" class="btn btn-primary" data-i="add_goal">+ إضافة هدف</button>
+          </div>
+
+          <div id="goalsList" class="grid-2"></div>
+        </div>
+      </section>
+
+      <!-- TAB 7: Financial Calendar, Reports & Archive -->
+      <section id="view-calendar" class="view" hidden>
+        <div class="stack">
+          <div class="card">
+            <div class="row-between" style="margin-bottom:12px;">
+              <h2 class="card-title" style="margin:0;" data-i="tab_calendar">التقويم المالي</h2>
+              <div class="row" style="flex-wrap:wrap;">
+                <button type="button" id="bExportPdf" class="btn btn-sm btn-primary" data-i="export_pdf">تقرير PDF</button>
+                <button type="button" id="bExportXlsx" class="btn btn-sm btn-soft" data-i="export_xlsx">تصدير Excel</button>
+                <button type="button" id="bExportCsv" class="btn btn-sm btn-outline" data-i="export_csv">تصدير CSV</button>
+              </div>
+            </div>
+            <div id="calendarBox"></div>
+            <div id="calDayDetail" class="stack" style="margin-top:14px;"></div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title" data-i="archive">أرشيف الأشهر</h3>
+            <div id="archiveList" class="stack"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 8: Settings, Encryption & Cloud Sync -->
+      <section id="view-settings" class="view" hidden>
+        <div class="grid-2">
+          <!-- Cloud Sync Card -->
+          <article class="card stack" id="syncCard">
+            <h2 class="card-title" data-i="cloud_sync">المزامنة السحابية</h2>
+            <div id="cloudUserInfo" class="muted"></div>
+            <div class="row" style="flex-wrap:wrap;">
+              <button type="button" id="bGoogleAuth" class="btn btn-primary" data-i="sign_in_google">المتابعة بحساب Google</button>
+              <button type="button" id="bSyncNow" class="btn btn-soft" hidden data-i="sync_now">مزامنة الآن</button>
+              <button type="button" id="bSignOut" class="btn btn-danger" hidden data-i="sign_out">تسجيل الخروج</button>
+            </div>
+          </article>
+
+          <!-- Security & Encryption Card -->
+          <article class="card stack">
+            <h2 class="card-title" data-i="security">الأمان والتشفير</h2>
+            <div class="badge badge-ok" data-i="aes_encryption">تشفير AES-256-GCM مفعّل عند تفعيل الرمز السري</div>
+            <div class="row" style="flex-wrap:wrap;">
+              <button type="button" id="bSetPin" class="btn btn-primary" data-i="set_pin">تعيين رمز سري (6 أرقام)</button>
+              <button type="button" id="bChangePin" class="btn btn-soft" hidden data-i="change_pin">تغيير الرمز السري</button>
+              <button type="button" id="bDisablePin" class="btn btn-danger" hidden data-i="disable_pin">إلغاء الرمز السري</button>
+              <button type="button" id="bToggleBio" class="btn btn-outline" hidden data-i="biometric_unlock">الفتح بالبصمة</button>
+            </div>
+          </article>
+
+          <!-- Language, Theme & Financial Rules Card -->
+          <article class="card stack">
+            <h2 class="card-title" data-i="tab_settings">الإعدادات العامة</h2>
+            <div class="grid-2">
+              <div class="field">
+                <label for="selLang" data-i="language">اللغة</label>
+                <select id="selLang">
+                  <option value="ar">العربية</option>
+                  <option value="ma">الدارجة</option>
+                  <option value="fr">Français</option>
+                  <option value="en">English</option>
+                  <option value="es">Español</option>
+                  <option value="zh">中文</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="selTheme" data-i="theme">المظهر</label>
+                <select id="selTheme">
+                  <option value="system" data-i="theme_sys">النظام</option>
+                  <option value="light" data-i="theme_light">فاتح</option>
+                  <option value="dark" data-i="theme_dark">داكن</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="selCurrency" data-i="currency">العملة الأساسية</label>
+                <select id="selCurrency">
+                  <option value="MAD">MAD</option>
+                  <option value="EUR">EUR</option>
+                  <option value="USD">USD</option>
+                  <option value="SAR">SAR</option>
+                  <option value="AED">AED</option>
+                  <option value="GBP">GBP</option>
+                  <option value="CNY">CNY</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="inpPayday" data-i="payday_label">يوم استلام الراتب (1-31)</label>
+                <input id="inpPayday" type="number" min="1" max="31" value="1" />
+              </div>
+              <div class="field">
+                <label for="inpDebtPay" data-i="monthly_debt_pay">المخصص الشهري للديون</label>
+                <input id="inpDebtPay" type="number" min="0" step="any" value="0" />
+              </div>
+              <div class="field" style="justify-content:flex-end;">
+                <label class="row" style="cursor:pointer;">
+                  <input id="inpCarrySalary" type="checkbox" style="width:auto;" checked />
+                  <span data-i="carry_forward_salary">ترحيل الراتب الثابت</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label data-i="split_ratios">نسب الموزع (المجموع 100%)</label>
+              <div class="grid-3">
+                <input id="splitNec" type="number" min="0" max="100" value="60" />
+                <input id="splitSav" type="number" min="0" max="100" value="20" />
+                <input id="splitPer" type="number" min="0" max="100" value="20" />
+              </div>
+            </div>
+            <button type="button" id="bSaveSettings" class="btn btn-primary" data-i="save">حفظ</button>
+          </article>
+
+          <!-- Exchange Rates & Backups Card -->
+          <article class="card stack">
+            <div class="row-between">
+              <h2 class="card-title" style="margin:0;" data-i="exchange_rates">أسعار الصرف</h2>
+              <button type="button" id="bResetRates" class="btn btn-sm btn-outline" data-i="reset_rates">استعادة</button>
+            </div>
+            <div id="ratesGrid" class="grid-3"></div>
+
+            <hr style="border:none;border-top:1px solid var(--border);width:100%;" />
+
+            <h3 class="card-title" style="margin:0;" data-i="data_backup">البيانات والنسخ الاحتياطي</h3>
+            <div class="row" style="flex-wrap:wrap;">
+              <button type="button" id="bExportJson" class="btn btn-soft" data-i="export_json">نسخة JSON</button>
+              <button type="button" id="bImportJson" class="btn btn-outline" data-i="import_json">استعادة JSON</button>
+              <input id="inpImportJson" type="file" accept="application/json,.json" hidden />
+              <button type="button" id="bExportXlsx2" class="btn btn-outline" data-i="export_xlsx">Excel</button>
+              <button type="button" id="bExportCsv2" class="btn btn-outline" data-i="export_csv">CSV</button>
+              <button type="button" id="bResetAll" class="btn btn-danger" data-i="reset_all">تصفير البيانات</button>
+            </div>
+          </article>
+
+          <!-- Custom Categories & Caps -->
+          <article class="card stack" style="grid-column:1 / -1;">
+            <div class="row-between">
+              <h2 class="card-title" style="margin:0;" data-i="category_caps">الفئات وحدود الصرف</h2>
+              <button type="button" id="bAddCustomCat" class="btn btn-sm btn-primary" data-i="new_category">+ فئة جديدة</button>
+            </div>
+            <div id="customCatsList" class="row" style="flex-wrap:wrap;"></div>
+            <div id="capsList" class="grid-3"></div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating Action Buttons: Primary Add & Smart Voice FAB (#bMic) -->
+    <div class="fab-stack no-print">
+      <button type="button" id="bMic" data-t="voice_title" title="Smart Voice Entry" aria-label="Smart Voice Entry">🎙️</button>
+      <button type="button" id="bAdd" data-t="add_expense" title="Add Transaction" aria-label="Add Transaction">+</button>
+    </div>
+  </div>
+
+  <!-- 4. Modals Backdrop & All Dialogs -->
+  <div id="modalBackdrop" hidden class="no-print">
+    <!-- Add / Edit Transaction Modal (Expense, Income, Transfer, 50/50 Split, Receipt Photo) -->
+    <div id="mTx" class="modal-panel" hidden role="dialog" aria-modal="true">
+      <div class="row-between" style="margin-bottom:14px;">
+        <h2 id="mTxTitle" style="margin:0;font-size:18px;" data-i="add_expense">إضافة معاملة</h2>
+        <button type="button" class="icon-btn" data-close-modal aria-label="Close">✕</button>
+      </div>
+
+      <div class="seg-tabs" style="width:100%;margin-bottom:14px;">
+        <button type="button" class="seg-tab active" style="flex:1;" data-txtype="expense" data-i="tx_type_expense">مصروف</button>
+        <button type="button" class="seg-tab" style="flex:1;" data-txtype="income" data-i="tx_type_income">دخل</button>
+        <button type="button" class="seg-tab" style="flex:1;" data-txtype="transfer" data-i="tx_type_transfer">تحويل</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="txAmt" data-i="amount">المبلغ</label>
+          <input id="txAmt" type="number" min="0" step="any" placeholder="0.00" />
+        </div>
+        <div class="field">
+          <label for="txCur" data-i="currency">العملة</label>
+          <select id="txCur">
+            <option value="MAD">MAD</option>
+            <option value="EUR">EUR</option>
+            <option value="USD">USD</option>
+            <option value="SAR">SAR</option>
+            <option value="AED">AED</option>
+            <option value="GBP">GBP</option>
+            <option value="CNY">CNY</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="txAcc" id="txAccLabel" data-i="account">الحساب</label>
+          <select id="txAcc"></select>
+        </div>
+        <div class="field" id="txToAccWrap" hidden>
+          <label for="txToAcc" data-i="to_account">إلى حساب</label>
+          <select id="txToAcc"></select>
+        </div>
+        <div class="field" id="txCatWrap">
+          <label for="txCat" data-i="category">الفئة</label>
+          <div class="row">
+            <select id="txCat" style="flex:1;"></select>
+            <button type="button" id="bTxNewCat" class="icon-btn" title="New Category">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="field" id="txTargetAmtWrap" hidden>
+        <label for="txTargetAmt" data-i="target_amount">المبلغ المستلم (اختياري للتحويل بين عملتين)</label>
+        <input id="txTargetAmt" type="number" min="0" step="any" placeholder="Auto" />
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="txDate" data-i="date">التاريخ</label>
+          <input id="txDate" type="date" />
+        </div>
+        <div class="field">
+          <label for="txNote" data-i="note">ملاحظة</label>
+          <input id="txNote" type="text" />
+        </div>
+      </div>
+
+      <div id="txIncomeOpts" class="field" hidden>
+        <label class="row" style="cursor:pointer;">
+          <input id="txCarryForward" type="checkbox" style="width:auto;" checked />
+          <span data-i="carry_forward_salary">ترحيل تلقائي للراتب شهرياً</span>
+        </label>
+      </div>
+
+      <div id="txExpenseOpts" class="stack" style="margin-bottom:12px;">
+        <label class="row" style="cursor:pointer;">
+          <input id="txSplit50" type="checkbox" style="width:auto;" />
+          <span data-i="split_50">تقسيم 50/50 مع شخص</span>
+        </label>
+        <div class="field" id="txSplitPersonWrap" hidden style="margin-bottom:0;">
+          <label for="txSplitPerson" data-i="person_name">اسم الشخص</label>
+          <input id="txSplitPerson" type="text" />
+        </div>
+
+        <div class="row-between">
+          <label for="txReceiptInput" class="btn btn-soft btn-sm" style="cursor:pointer;" data-i="attach_receipt">📷 إرفاق صورة الفاتورة</label>
+          <input id="txReceiptInput" type="file" accept="image/*" hidden />
+          <button type="button" id="bClearReceipt" class="btn btn-danger btn-sm" hidden data-i="receipt_remove">إزالة</button>
+        </div>
+        <img id="txReceiptPreview" alt="Receipt Preview" hidden style="max-height:140px;border-radius:10px;object-fit:contain;background:var(--surface-2);" />
+      </div>
+
+      <div class="row-between">
+        <button type="button" id="bDeleteTx" class="btn btn-danger" hidden data-i="delete">حذف</button>
+        <div class="row" style="margin-inline-start:auto;">
+          <button type="button" class="btn btn-outline" data-close-modal data-i="cancel">إلغاء</button>
+          <button type="button" id="bSaveTx" class="btn btn-primary" data-i="save">حفظ</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add / Edit Account Modal -->
+    <div id="mAcc" class="modal-panel" hidden role="dialog" aria-modal="true">
+      <div class="row-between" style="margin-bottom:14px;">
+        <h2 id="mAccTitle" style="margin:0;font-size:18px;" data-i="add_account">إضافة حساب</h2>
+        <button type="button" class="icon-btn" data-close-modal aria-label="Close">✕</button>
+      </div>
+      <div class="field">
+        <label for="accName" data-i="account_name">اسم الحساب</label>
+        <input id="accName" type="text" />
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="accType" data-i="account_type">نوع الحساب</label>
+          <select id="accType">
+            <option value="bank" data-i="account_bank">حساب بنكي</option>
+            <option value="cash" data-i="account_cash">نقدي</option>
+            <option value="credit_card" data-i="account_credit_card">بطاقة ائتمان</option>
+            <option value="savings" data-i="account_savings">ادخار</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="accCur" data-i="currency">العملة</label>
+          <select id="accCur">
+            <option value="MAD">MAD</option>
+            <option value="EUR">EUR</option>
+            <option value="USD">USD</option>
+            <option value="SAR">SAR</option>
+            <option value="AED">AED</option>
+            <option value="GBP">GBP</option>
+            <option value="CNY">CNY</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="accInitBal" data-i="opening_balance">الرصيد الافتتاحي</label>
+        <input id="accInitBal" type="number" step="any" value="0" />
+      </div>
+      <div class="row-between">
+        <button type="button" id="bDeleteAcc" class="btn btn-danger" hidden data-i="delete">حذف</button>
+        <div class="row" style="margin-inline-start:auto;">
+          <button type="button" class="btn btn-outline" data-close-modal data-i="cancel">إلغاء</button>
+          <button type="button" id="bSaveAcc" class="btn btn-primary" data-i="save">حفظ</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Envelope Transfer Modal -->
+    <div id="mEnvTransfer" class="modal-panel" hidden role="dialog" aria-modal="true">
+      <div class="row-between" style="margin-bottom:14px;">
+        <h2 style="margin:0;font-size:18px;" data-i="envelope_transfer">نقل رصيد بين الأظرفة</h2>
+        <button type="button" class="icon-btn" data-close-modal aria-label="Close">✕</button>
+      </div>
+      <div class="field">
+        <label for="envFrom" data-i="from_envelope">من ظرف</label>
+        <select id="envFrom"></select>
+      </div>
+      <div class="field">
+        <label for="envTo" data-i="to_envelope">إلى ظرف</label>
+        <select id="envTo"></select>
+      </div>
+      <div class="field">
+        <label for="envTransAmt" data-i="amount">المبلغ</label>
+        <input id="envTransAmt" type="number" min="0" step="any" />
+      </div>
+      <div class="row" style="justify-content:flex-end;">
+        <button type="button" class="btn btn-outline" data-close-modal data-i="cancel">إلغاء</button>
+        <button type="button" id="bSaveEnvTransfer" class="btn btn-primary" data-i="save">حفظ</button>
+      </div>
+    </div>
+
+    <!-- Add / Edit Debt or Lent Modal -->
+    <div id="mDebt" class="modal-panel" hidden role="dialog" aria-modal="true">
+      <div class="row-between" style="margin-bottom:14px;">
+        <h2 id="mDebtTitle" style="margin:0;font-size:18px;" data-i="add_debt">إضافة دين</h2>
+        <button type="button" class="icon-btn" data-close-modal aria-label="Close">✕</button>
+      </div>
+      <div class="field">
+        <label for="dbtName" data-i="creditor_name">الاسم</label>
+        <input id="dbtName" type="text" />
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="dbtTotal" data-i="amount">المبلغ الإجمالي</label>
+          <input id="dbtTotal" type="number" min="0" step="any" />
+        </div>
+        <div class="field">
+          <label for="dbtPaid" data-i="saved">المدفوع</label>
+          <input id="dbtPaid" type="number" min="0" step="any" value="0" />
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="dbtDue" data-i="due_date">تاريخ الاستحقاق</label>
+          <input id="dbtDue" type="date" />
+        </div>
+        <div class="field">
+          <label for="dbtNote" data-i="note">ملاحظة</label>
+          <input id="dbtNote" type="text" />
+        </div>
+      </div>
+      <div class="row-between">
+        <button type="button" id="bDeleteDebt" class="btn btn-danger" hidden data-i="delete">حذف</button>
+        <div class="row" style="margin-inline-start:auto;">
+          <button type="button" class="btn btn-outline" data-close-modal data-i="cancel">إلغاء</button>
+          <button type="button" id="bSaveDebt" class="btn btn-primary" data-i="save">حفظ</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Record Debt / Lent Payment Modal -->
+    <div id="mDebtPay" class="modal-panel" hidden role="dialog" aria-modal="true">
+      <div class="row-between" style="margin-bottom:14px;">
+        <h2 id="mDebtPayTitle" style="margin:0;font-size:18px;" data-i="pay_debt">تسجيل دفعة</h2>
+        <button type="button" class="icon-btn" data-close-modal aria-label="Close">✕</button>
+      </div>
+      <div class="field">
+        <label for="dbtPayAmt" data-i="amount">المبلغ</label>
+        <input id="dbtPayAmt" type="number" min="0" step="any" />
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="dbtPayAcc" data-i="account">الحساب</label>
+          <select id="dbtPayAcc"></select>
+        </div>
+        <div class="field">
+          <label for="dbtPayDate" data-i="date">التاريخ</label>
+          <input id="dbtPayDate" type="date" />
+        </div>
+      </div>
+      <div class="row" style="justify-content:flex-end;">
+        <button type="button" class="btn btn-outline" data-close-modal data-i="cancel">إلغاء</button>
+        <button type="button" id="bSaveDebtPay" class="btn btn-primary" data-i="save">حفظ</button>
+      </div>
+    </div>
+
+    <!-- Add / Edit Fixed Recurring Bill Modal -->
+    <div id="mFixed" class="modal-panel" hidden role="dialog" aria-modal="true">
+      <div class="row-between" style="margin-bottom:14px;">
+        <h2 style="margin:0;font-size:18px;" data-i="add_fixed">إضافة التزام متكرر</h2>
+        <button type="button" class="icon-btn" data-close-modal aria-label="Close">✕</button>
+      </div>
+      <div class="field">
+        <label for="fxName" data-i="note">الاسم</label>
+        <input id="fxName" type="text" />
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="fxAmt" data-i="amount">المبلغ</label>
+          <input id="fxAmt" type="number" min="0" step="any" />
+        </div>
+        <div class="field">
+          <label for="fxCur" data-i="currency">العملة</label>
+          <select id="fxCur">
+            <option value="MAD">MAD</option>
+            <option value="EUR">EUR</option>
+            <option value="USD">USD</option>
+            <option value="SAR">SAR</option>
+            <option value="AED">AED</option>
+            <option value="GBP">GBP</option>
+            <option value="CNY">CNY</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="fxCat" data-i="category">الفئة</label>
+          <select id="fxCat"></select>
+        </div>
+        <div class="field">
+          <label for="fxAcc" data-i="account">الحساب</label>
+          <select id="fxAcc"></select>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="field">
+          <label for="fxRecurrence" data-i="recurrence">التكرار</label>
+          <select id="fxRecurrence">
+            <option value="monthly" data-i="freq_monthly">شهري</option>
+            <option value="weekly" data-i="freq_weekly">أسبوعي</option>
+            <option value="quarterly" data-i="freq_quarterly">كل 3 أشهر</option>
+            <option value="yearly" data-i="freq_yearly">سنوي</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fxDay" data-i="deduct_day">يوم الخصم (0-31)</label>
+          <input id="fxDay" type="number" min="0" max="31" value="1" />
+        </div>
+        <div class="field">
+          <label for="fxStart" data-i="start_date">تاريخ البدء</label>
+          <input id="fxStart" type="date" />
+        </div>
+      </div>
+      <div class="row-between">
+        <button type="button" id="bDeleteFixed" class="btn btn-danger" hidden data-i="delete">حذف</button>
+        <div class="row" style="margin-inline-start:auto;">
+          <button type="button" class="btn btn-outline" data-close-modal data-i="cancel">إلغاء</button>
+          <button type="button" id="bSaveFixed" class="btn btn-primary" data-i="save">حفظ</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add / Edit Savings Goal Modal -->
+    <div id="mGoal" class="modal-panel" hidden role="dialog" aria-modal="true">
+      <div class="row-between" style="margin-bottom:14px;">
+        <h2 style="margin:0;font-size:18px;" data-i="add_goal">إضافة هدف ادخار</h2>
+        <button type="button" class="icon-btn" data-close-modal aria-label="Close">✕</button>
+      </div>
+      <div class="field">
+        <label for="glName" data-i="note">اسم الهدف</label>
+        <input id="glName" type="text" />
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="glTarget" data-i="target">الهدف</label>
+          <input id="glTarget" type="number" min="1" step="any" />
+        </div>
+        <div class="field">
+          <label for="glSaved" data-i="saved">المدخر</label>
+          <input id="glSaved" type="number" min="0" step="any" value="0" />
+        </div>
+      </div>
+      <div class="field">
+        <label for="glAcc" data-i="linked_account">الحساب المرتبط (اختياري)</label>
+        <select id="glAcc"></select>
+      </div>
+      <div class="row-between">
+        <button type="button" id="bDeleteGoal" class="btn btn-danger" hidden data-i="delete">حذف</button>
+        <div class="row" style="margin-inline-start:auto;">
+          <button type="button" class="btn btn-outline" data-close-modal data-i="cancel">إلغاء</button>
+          <button type="button" id="bSaveGoal" class="btn btn-primary" data-i="save">حفظ</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Deposit to Goal Modal -->
+    <div id="mGoalDeposit" class="modal-panel" hidden role="dialog" aria-modal="true">
+      <div class="row-between" style="margin-bottom:14px;">
+        <h2 style="margin:0;font-size:18px;" data-i="deposit_budget">إيداع في الهدف</h2>
+        <button type="button" class="icon-btn" data-close-modal aria-label="Close">✕</button>
+      </div>
+      <div class="field">
+        <label for="glDepAmt" data-i="amount">المبلغ</label>
+        <input id="glDepAmt" type="number" min="0" step="any" />
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="glDepAcc" data-i="from_account">من حساب</label>
+          <select id="glDepAcc"></select>
+        </div>
+        <div class="field">
+          <label for="glDepDate" data-i="date">التاريخ</label>
+          <input id="glDepDate" type="date" />
+        </div>
+      </div>
+      <div class="row" style="justify-content:flex-end;">
+        <button type="button" class="btn btn-outline" data-close-modal data-i="cancel">إلغاء</button>
+        <button type="button" id="bSaveGoalDep" class="btn btn-primary" data-i="save">حفظ</button>
+      </div>
+    </div>
+
+    <!-- New Custom Category Modal -->
+    <div id="mCat" class="modal-panel" hidden role="dialog" aria-modal="true">
+      <div class="row-between" style="margin-bottom:14px;">
+        <h2 style="margin:0;font-size:18px;" data-i="new_category">فئة جديدة</h2>
+        <button type="button" class="icon-btn" data-close-modal aria-label="Close">✕</button>
+      </div>
+      <div class="field">
+        <label for="catAr">العربية / الدارجة</label>
+        <input id="catAr" type="text" placeholder="مثال: دراسة" />
+      </div>
+      <div class="field">
+        <label for="catFr">Français / English</label>
+        <input id="catFr" type="text" placeholder="Ex: Éducation" />
+      </div>
+      <div class="field">
+        <label for="catGrp" data-i="category">المجموعة</label>
+        <select id="catGrp">
+          <option value="necessities" data-i="grp_nec">ضروريات</option>
+          <option value="debts_savings" data-i="grp_sav">ديون وادخار</option>
+          <option value="personal" data-i="grp_per">شخصية</option>
+        </select>
+      </div>
+      <div class="row" style="justify-content:flex-end;">
+        <button type="button" class="btn btn-outline" data-close-modal data-i="cancel">إلغاء</button>
+        <button type="button" id="bSaveCat" class="btn btn-primary" data-i="save">حفظ</button>
+      </div>
+    </div>
+
+    <!-- Voice Entry Modal -->
+    <div id="mVoice" class="modal-panel" hidden role="dialog" aria-modal="true">
+      <div class="row-between" style="margin-bottom:14px;">
+        <h2 style="margin:0;font-size:18px;" data-i="voice_title">الإدخال الصوتي الذكي</h2>
+        <button type="button" class="icon-btn" data-close-modal aria-label="Close">✕</button>
+      </div>
+      <p class="muted" data-i="voice_hint" style="margin-top:0;">مثال: قهوة 15 وطاكسي 25</p>
+      <div class="field">
+        <input id="voiceManualInput" type="text" data-p="voice_hint" placeholder="قهوة 15 وطاكسي 25" />
+      </div>
+      <div id="voicePreviewList" class="stack" style="margin-bottom:12px;"></div>
+      <div class="row-between">
+        <button type="button" id="bVoiceListen" class="btn btn-soft" data-i="voice_listen">🎙️ استمع الآن</button>
+        <div class="row">
+          <button type="button" class="btn btn-outline" data-close-modal data-i="cancel">إلغاء</button>
+          <button type="button" id="bVoiceSave" class="btn btn-primary" disabled data-i="save">حفظ</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PIN Configure / Change / Disable Modal -->
+    <div id="mPin" class="modal-panel" hidden role="dialog" aria-modal="true">
+      <div class="row-between" style="margin-bottom:14px;">
+        <h2 id="mPinTitle" style="margin:0;font-size:18px;" data-i="set_pin">تعيين رمز سري (6 أرقام)</h2>
+        <button type="button" class="icon-btn" data-close-modal aria-label="Close">✕</button>
+      </div>
+      <div class="field" id="pinCurrentWrap" hidden>
+        <label for="pinCurrentInput" data-i="enter_pin">الرمز الحالي</label>
+        <input id="pinCurrentInput" type="password" inputmode="numeric" autocomplete="off" />
+      </div>
+      <div class="field" id="pinNewWrap">
+        <label for="pinNewInput" data-i="enter_pin">الرمز الجديد (6 أرقام على الأقل)</label>
+        <input id="pinNewInput" type="password" inputmode="numeric" autocomplete="off" />
+      </div>
+      <div class="field" id="pinConfirmWrap">
+        <label for="pinConfirmInput" data-i="confirm_pin">أعد إدخال الرمز للتأكيد</label>
+        <input id="pinConfirmInput" type="password" inputmode="numeric" autocomplete="off" />
+      </div>
+      <div id="mPinErr" class="err" style="min-height:20px;font-size:13px;margin-bottom:10px;"></div>
+      <div class="row" style="justify-content:flex-end;">
+        <button type="button" class="btn btn-outline" data-close-modal data-i="cancel">إلغاء</button>
+        <button type="button" id="bSavePin" class="btn btn-primary" data-i="save">حفظ</button>
+      </div>
+    </div>
+
+    <!-- Receipt Fullscreen Viewer Modal -->
+    <div id="mReceipt" class="modal-panel" hidden role="dialog" aria-modal="true">
+      <div class="row-between" style="margin-bottom:12px;">
+        <h2 style="margin:0;font-size:18px;" data-i="receipt_view">عرض الفاتورة</h2>
+        <button type="button" class="icon-btn" data-close-modal aria-label="Close">✕</button>
+      </div>
+      <img id="receiptFullImg" alt="Receipt" style="width:100%;max-height:72vh;object-fit:contain;border-radius:12px;background:var(--surface-2);" />
+    </div>
+
+    <!-- Sync Account Switch Merge Confirmation Modal -->
+    <div id="mSyncSwitch" class="modal-panel" hidden role="dialog" aria-modal="true">
+      <h2 style="margin:0 0 10px;font-size:18px;" data-i="cloud_sync">المزامنة السحابية</h2>
+      <p class="muted" data-i="account_switch_confirm">تم تسجيل الدخول بحساب مختلف. هل تريد دمج البيانات المحلية أم استبدالها ببيانات السحابة؟</p>
+      <div class="row" style="justify-content:flex-end;margin-top:16px;">
+        <button type="button" id="bSwitchReplace" class="btn btn-danger" data-i="cancel">استبدال بالسحابة</button>
+        <button type="button" id="bSwitchMerge" class="btn btn-primary" data-i="sync_now">دمج البيانات</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Toast Notification Bar & Print Container (#rp) -->
+  <div id="toast" hidden role="status" aria-live="polite">
+    <span id="toastMsg"></span>
+    <button type="button" id="bToastUndo" class="btn btn-sm btn-soft" hidden data-i="undo">تراجع</button>
+  </div>
+
+  <div id="rp" aria-hidden="true"></div>
+
+  <!-- 6. Native ES Module Entrypoint -->
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
